@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import FilterPanel from '../components/FilterPanel.astro';
+import FeaturedCategories from '../components/FeaturedCategories.astro';
 import SiteCard from '../components/SiteCard.astro';
 import { getAllSites, getCategories } from '../lib/sites';
 
@@ -18,6 +19,8 @@ for (const site of sites) {
     <FilterPanel categories={categories} counts={counts} total={sites.length} />
 
     <div class="layout-main">
+      <FeaturedCategories />
+
       <!-- Intro -->
       <div class="border-b px-6 py-5" style="border-color: var(--line);">
         <div class="text-no" style="max-width: 580px;">
@@ -39,7 +42,7 @@ for (const site of sites) {
       </div>
 
       <!-- Grid header -->
-      <div class="flex items-center justify-between px-6 pt-5 pb-3">
+      <div id="catalog" class="flex items-center justify-between px-6 pt-5 pb-3">
         <span class="text-[13px] font-semibold uppercase tracking-[0.06em]" style="color: var(--fg-muted);">
           <span class="text-no">Alle sider</span>
           <span class="text-en">All Sites</span>

@@ -1,0 +1,220 @@
+---
+import { getAllSites } from '../lib/sites';
+
+const sites = await getAllSites();
+
+const counts: Record<string, number> = {};
+for (const site of sites) {
+  counts[site.data.category] = (counts[site.data.category] ?? 0) + 1;
+}
+
+const featured = [
+  {
+    cat:    'Naturfag',
+    mood:   'science',
+    icon:   '⚗',
+    descNo: 'Biologi, kjemi, fysikk og astronomi',
+    descEn: 'Biology, chemistry, physics and astronomy',
+  },
+  {
+    cat:    'Matematikk',
+    mood:   'data',
+    icon:   'Σ',
+    descNo: 'Kalkulatorer, grafer og tallforståelse',
+    descEn: 'Calculators, graphs and number sense',
+  },
+  {
+    cat:    'Simulering',
+    mood:   '3d',
+    icon:   '◈',
+    descNo: 'Interaktive simuleringer og modeller',
+    descEn: 'Interactive simulations and models',
+  },
+  {
+    cat:    'Koding',
+    mood:   'code',
+    icon:   '⌨',
+    descNo: 'Programmering og webutvikling',
+    descEn: 'Programming and web development',
+  },
+  {
+    cat:    'Video',
+    mood:   'video',
+    icon:   '▷',
+    descNo: 'Undervisningsvideoer og forelesninger',
+    descEn: 'Educational videos and lectures',
+  },
+  {
+    cat:    'Kart',
+    mood:   'map',
+    icon:   '⊕',
+    descNo: 'Interaktive kart og geografi',
+    descEn: 'Interactive maps and geography',
+  },
+  {
+    cat:    'Oppslagsverk',
+    mood:   'research',
+    icon:   '◎',
+    descNo: 'Leksikon, fakta og referanser',
+    descEn: 'Encyclopedias, facts and references',
+  },
+  {
+    cat:    'Språk',
+    mood:   'writing',
+    icon:   'α',
+    descNo: 'Ordbøker, grammatikk og oversettelse',
+    descEn: 'Dictionaries, grammar and translation',
+  },
+] as const;
+---
+
+<div class="featured-wrap">
+  <p class="featured-label">
+    <span class="text-no">Utforsk etter emne</span>
+    <span class="text-en">Explore by Subject</span>
+  </p>
+  <div class="featured-grid">
+    {featured.map(item => (
+      <button class="feat-card" data-feat-cat={item.cat}>
+        <div class={`feat-icon-wrap pa-${item.mood}`}>
+          <span class="feat-icon">{item.icon}</span>
+        </div>
+        <div class="feat-body">
+          <span class="feat-name">{item.cat}</span>
+          <p class="feat-desc">
+            <span class="text-no">{item.descNo}</span>
+            <span class="text-en">{item.descEn}</span>
+          </p>
+          <span class="feat-count">
+            {counts[item.cat] ?? 0}
+            <span class="text-no"> sider</span>
+            <span class="text-en"> sites</span>
+          </span>
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .featured-wrap {
+    padding: 20px 24px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .featured-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-subtle);
+    margin: 0 0 10px;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .feat-card {
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+    transition: transform 0.15s ease, border-color 0.15s;
+    background: var(--bg-card);
+  }
+
+  .feat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .feat-icon-wrap {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px 14px 10px;
+  }
+
+  .feat-icon {
+    font-size: 28px;
+    color: var(--pa-b);
+    line-height: 1;
+    font-style: normal;
+  }
+
+  .feat-body {
+    flex: 1;
+    padding: 10px 14px 12px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .feat-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+
+  .feat-desc {
+    font-size: 11px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .feat-count {
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--fg-subtle);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .featured-wrap {
+      padding: 16px 16px 14px;
+    }
+    .featured-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .feat-icon {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLButtonElement>('[data-feat-cat]');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const cat = card.dataset['featCat'];
+      if (!cat) return;
+
+      const filterBtn = document.querySelector<HTMLButtonElement>(`[data-cat="${cat}"]`);
+      filterBtn?.click();
+
+      const catalog = document.getElementById('catalog');
+      if (catalog) {
+        const offset = parseInt(
+          getComputedStyle(document.documentElement).getPropertyValue('--header-h') || '56',
+          10
+        );
+        const top = catalog.getBoundingClientRect().top + window.scrollY - offset - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
