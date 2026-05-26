@@ -4,7 +4,7 @@ url: "https://watabou.itch.io/"
 domain: "watabou.itch.io"
 description: "Collection of procedural map generators for cities, dungeons, and fantasy worlds for tabletop gaming."
 credit: "watabou"
-category: "Gaming"
+category: "Spill"
 tags: ["map","generator","tabletop","procedural"]
 education: false
 private: false

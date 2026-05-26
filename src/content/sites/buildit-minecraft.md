@@ -4,7 +4,7 @@ url: "https://builditapp.com/"
 domain: "builditapp.com"
 description: "Simplified Minecraft building planner for designing structures block by block before building in-game."
 credit: "Build It"
-category: "Gaming"
+category: "Spill"
 tags: ["minecraft","building","planner","3d"]
 education: false
 private: false

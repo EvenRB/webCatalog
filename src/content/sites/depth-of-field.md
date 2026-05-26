@@ -4,7 +4,7 @@ url: "https://jherr.github.io/depth-of-field/"
 domain: "jherr.github.io"
 description: "Interactive simulator for understanding depth of field, aperture, and focal length in photography."
 credit: "Jack Herrington"
-category: "Photography"
+category: "Fotografi"
 tags: ["photography","simulation","interactive","education"]
 education: true
 private: false

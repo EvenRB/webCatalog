@@ -4,7 +4,7 @@ url: "https://supabase.com/dashboard/org/gzvqgzjllxlkgobdpuzl"
 domain: "supabase.com"
 description: "Private Supabase organisation dashboard for project and database management."
 credit: "Supabase"
-category: "Development"
+category: "Koding"
 tags: ["database","backend","devtools"]
 education: false
 private: true

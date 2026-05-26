@@ -4,7 +4,7 @@ url: "https://vvd.world/"
 domain: "vvd.world"
 description: "A modern storytelling toolkit for creating interactive and visual narratives and experiences."
 credit: "vvd"
-category: "Writing"
+category: "Skriving"
 tags: ["storytelling","interactive","narrative","design"]
 education: false
 private: false

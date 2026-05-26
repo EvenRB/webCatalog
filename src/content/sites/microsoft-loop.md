@@ -4,7 +4,7 @@ url: "https://loop.cloud.microsoft/"
 domain: "loop.cloud.microsoft"
 description: "Microsoft Loop collaborative workspace for teams to share notes, lists, and tasks across apps."
 credit: "Microsoft"
-category: "Utility"
+category: "Verktøy"
 tags: ["collaboration","productivity","microsoft","notes"]
 education: false
 private: false
