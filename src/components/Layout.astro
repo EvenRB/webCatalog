@@ -10,11 +10,23 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-mode="light">
+<html lang="nb" data-mode="light" data-lang="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="description" content="En kuratert nettstedskatalog for skole og personlig bruk — søk, filtrer på kategori, og finn ressurser raskt." />
+
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content={title} />
+    <meta property="og:description" content="En kuratert nettstedskatalog for skole og personlig bruk." />
+    <meta property="og:image"       content="/og-image.svg" />
+
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content="En kuratert nettstedskatalog for skole og personlig bruk." />
+    <meta name="twitter:image"       content="/og-image.svg" />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,14 +40,17 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
       try {
         const m = localStorage.getItem('portal-mode');
         if (m === 'dark') document.documentElement.setAttribute('data-mode', 'dark');
+        const l = localStorage.getItem('portal-lang') || 'no';
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.setAttribute('lang', l === 'no' ? 'nb' : 'en');
       } catch (_) {}
     </script>
   </head>
 
   <body>
     <header
-      class="sticky top-0 z-50 h-[var(--header-h)] flex items-center gap-4 px-6 border-b border-[var(--line)]"
-      style="background: rgba(250,250,249,0.92); backdrop-filter: blur(12px);"
+      class="sticky top-0 z-50 flex items-center gap-4 px-6 border-b border-[var(--line)]"
+      style="height: var(--header-h); background: var(--header-bg); backdrop-filter: blur(12px);"
     >
       <a href="/" class="flex items-center gap-2 shrink-0 no-underline">
         <span
@@ -56,7 +71,8 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
           <input
             id="search-input"
             type="search"
-            placeholder={`Search ${siteCount} sites…`}
+            data-count={siteCount}
+            placeholder={`Søk blant ${siteCount} sider…`}
             autocomplete="off"
             class="w-full h-[34px] pl-8 pr-3 text-[13px] rounded-md outline-none
                    border bg-[var(--bg-card)] text-[var(--fg)]
@@ -73,8 +89,16 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
           class="text-[12px]"
           style="color: var(--fg-muted); font-family: var(--font-mono);"
         >
-          {siteCount} sites
+          {siteCount} <span class="text-no">sider</span><span class="text-en">sites</span>
         </span>
+
+        <button
+          id="lang-toggle"
+          aria-label="Switch language"
+          class="h-[30px] px-2 rounded-md border text-[11px] font-semibold cursor-pointer"
+          style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
+        >EN</button>
+
         <button
           id="mode-toggle"
           aria-label="Toggle color mode"
@@ -86,35 +110,53 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
 
     <slot />
 
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
     <script>
-      const btn = document.getElementById('mode-toggle');
-      const html = document.documentElement;
-
-      function syncIcon() {
-        if (btn) btn.textContent = html.getAttribute('data-mode') === 'dark' ? '☾' : '☀';
+      const html   = document.documentElement;
+      const modeBtn = document.getElementById('mode-toggle');
+      const langBtn = document.getElementById('lang-toggle');
+      const backTop = document.getElementById('back-to-top');
+      const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+      // ── Dark mode ──────────────────────────────────────────────────
+      function syncMode() {
+        if (modeBtn) modeBtn.textContent = html.getAttribute('data-mode') === 'dark' ? '☾' : '☀';
       }
-
-      syncIcon();
-
-      btn?.addEventListener('click', () => {
+      syncMode();
+      modeBtn?.addEventListener('click', () => {
         const next = html.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-mode', next);
-        // Update frosted header background for dark mode
-        const header = document.querySelector('header');
-        if (header) {
-          header.style.background = next === 'dark'
-            ? 'rgba(17,17,16,0.92)'
-            : 'rgba(250,250,249,0.92)';
-        }
-        syncIcon();
+        syncMode();
         try { localStorage.setItem('portal-mode', next); } catch (_) {}
       });
 
-      // Fix header bg if page loaded in dark mode
-      if (html.getAttribute('data-mode') === 'dark') {
-        const header = document.querySelector('header');
-        if (header) header.style.background = 'rgba(17,17,16,0.92)';
+      // ── Language toggle ────────────────────────────────────────────
+      function syncLang() {
+        const lang = html.getAttribute('data-lang') ?? 'no';
+        html.setAttribute('lang', lang === 'no' ? 'nb' : 'en');
+        if (langBtn) langBtn.textContent = lang === 'no' ? 'EN' : 'NO';
+        if (searchInput) {
+          const count = searchInput.getAttribute('data-count') ?? '';
+          searchInput.placeholder = lang === 'no'
+            ? `Søk blant ${count} sider…`
+            : `Search ${count} sites…`;
+        }
       }
+      syncLang();
+      langBtn?.addEventListener('click', () => {
+        const next = (html.getAttribute('data-lang') ?? 'no') === 'no' ? 'en' : 'no';
+        html.setAttribute('data-lang', next);
+        syncLang();
+        try { localStorage.setItem('portal-lang', next); } catch (_) {}
+      });
+
+      // ── Back to top ────────────────────────────────────────────────
+      window.addEventListener('scroll', () => {
+        backTop?.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+      backTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     </script>
   </body>
 </html>

@@ -16,16 +16,33 @@ for (const site of sites) {
 <Layout title="Web Catalog" siteCount={sites.length}>
   <CategoryBar categories={categories} counts={counts} total={sites.length} />
 
+  <div class="max-w-[1280px] mx-auto px-6 py-3 border-b" style="border-color: var(--line);">
+    <p class="text-no" style="font-size: 13px; color: var(--fg-muted); margin: 0; line-height: 1.6;">
+      En kuratert nettstedskatalog for skole og personlig bruk. Finn nyttige verktøy, ressurser og læringsplattformer ved å søke eller velge en kategori.
+    </p>
+    <p class="text-en" style="font-size: 13px; color: var(--fg-muted); margin: 0; line-height: 1.6;">
+      A curated web catalog for school and personal use. Find useful tools, resources, and learning platforms by searching or selecting a category.
+    </p>
+  </div>
+
   <main class="max-w-[1280px] mx-auto px-6 py-6">
     <div class="flex items-baseline justify-between mb-4">
       <span
         class="text-[13px] font-semibold uppercase tracking-[0.06em]"
         style="color: var(--fg-muted);"
-      >All Sites</span>
-      <span
-        class="text-[12px]"
-        style="color: var(--fg-subtle); font-family: var(--font-mono);"
-      >{sites.length} results</span>
+      >
+        <span class="text-no">Alle sider</span>
+        <span class="text-en">All Sites</span>
+      </span>
+      <div class="flex items-center gap-3">
+        <button
+          id="sort-toggle"
+          class="text-[11px] font-medium cursor-pointer border rounded px-2 py-0.5"
+          style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
+          data-dir="asc"
+          title="Sort order"
+        >A→Z</button>
+      </div>
     </div>
 
     <div
@@ -48,3 +65,23 @@ for (const site of sites) {
     #card-grid { grid-template-columns: 1fr; }
   }
 </style>
+
+<script>
+  const sortBtn = document.getElementById('sort-toggle');
+  const grid    = document.getElementById('card-grid');
+
+  sortBtn?.addEventListener('click', () => {
+    if (!grid) return;
+    const dir = sortBtn.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+    sortBtn.setAttribute('data-dir', dir);
+    sortBtn.textContent = dir === 'asc' ? 'A→Z' : 'Z→A';
+
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-name]')];
+    cards.sort((a, b) => {
+      const na = (a.dataset['name'] ?? '').toLowerCase();
+      const nb = (b.dataset['name'] ?? '').toLowerCase();
+      return dir === 'asc' ? na.localeCompare(nb) : nb.localeCompare(na);
+    });
+    cards.forEach(c => grid.appendChild(c));
+  });
+</script>

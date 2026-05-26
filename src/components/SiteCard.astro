@@ -14,6 +14,13 @@ const microlinkUrl = `https://api.microlink.io/?url=${encodeURIComponent(site.ur
 const purposes: string[] = [];
 if (site.education) purposes.push('education');
 if (site.private)   purposes.push('private');
+
+const pricingLabel = site.pricing === 'free' ? 'FREE' : site.pricing === 'freemium' ? 'FREE+' : 'PAID';
+const pricingTitle = site.pricing === 'free'
+  ? 'Free to use'
+  : site.pricing === 'freemium'
+  ? 'Free tier with paid options'
+  : 'Paid service';
 ---
 
 <a
@@ -28,6 +35,7 @@ if (site.private)   purposes.push('private');
   data-purpose={purposes.join(',') || 'none'}
   data-access={site.loginRequired ? 'login' : 'nologin'}
   data-category={site.category}
+  data-pricing={site.pricing}
 >
   <div class="relative overflow-hidden shrink-0" style="height: 112px;">
     <PreviewArt mood={site.previewMood} />
@@ -53,14 +61,16 @@ if (site.private)   purposes.push('private');
 
     {site.education && (
       <span
-        class="absolute text-white font-bold"
-        style="top: 8px; right: 8px; font-size: 9px; letter-spacing: 0.06em; background: #1D4ED8; padding: 2px 6px; border-radius: 3px;"
+        class="absolute font-bold"
+        title="Educational resource"
+        style="top: 8px; right: 8px; font-size: 9px; letter-spacing: 0.06em; background: var(--badge-edu-bg); color: var(--badge-edu-fg); padding: 2px 6px; border-radius: 3px;"
       >EDU</span>
     )}
 
     {site.loginRequired && (
       <span
         class="absolute font-bold"
+        title="Account required to access"
         style="top: 8px; left: 8px; font-size: 9px; letter-spacing: 0.06em; background: var(--pill-bg); color: var(--fg-muted); padding: 2px 6px; border-radius: 3px;"
       >LOGIN</span>
     )}
@@ -70,16 +80,24 @@ if (site.private)   purposes.push('private');
     <span class="font-semibold leading-snug" style="font-size: 13px; letter-spacing: -0.01em; color: var(--fg);">
       {site.name}
     </span>
-    <span class="font-medium" style="font-size: 11px; color: var(--accent); font-family: var(--font-mono);">
-      {site.domain}
-    </span>
+
+    <div class="flex items-center gap-2">
+      <span class="font-medium" style="font-size: 11px; color: var(--accent); font-family: var(--font-mono);">
+        {site.domain}
+      </span>
+      <span
+        title={pricingTitle}
+        style={`font-size: 9px; font-weight: 700; letter-spacing: 0.05em; padding: 1px 5px; border-radius: 3px; background: var(--badge-${site.pricing}-bg); color: var(--badge-${site.pricing}-fg);`}
+      >{pricingLabel}</span>
+    </div>
+
     <p class="line-clamp-2 leading-relaxed" style="font-size: 12px; color: var(--fg-muted); margin-top: 2px;">
       {site.description}
     </p>
     <div class="flex flex-wrap" style="gap: 4px; margin-top: 6px;">
       {site.tags.map(tag => (
         <span
-          style="font-size: 10px; font-weight: 500; background: var(--pill-bg); color: var(--pill-fg); font-family: var(--font-mono); padding: 2px 7px; border-radius: var(--pill-radius);"
+          style="font-size: 10px; font-weight: 500; background: var(--pill-bg); color: var(--pill-fg); padding: 2px 7px; border-radius: var(--pill-radius);"
         >{tag}</span>
       ))}
     </div>
@@ -89,6 +107,8 @@ if (site.private)   purposes.push('private');
 <style>
   .site-card:hover {
     background: var(--bg-card-hover) !important;
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
 </style>
 
@@ -104,7 +124,10 @@ if (site.private)   purposes.push('private');
           const src = img.dataset['src'];
           if (!src) return;
           img.src = src;
-          img.addEventListener('load',  () => { img.style.opacity = '1'; }, { once: true });
+          img.addEventListener('load', () => {
+            if (img.naturalWidth < 80 || img.naturalHeight < 40) return;
+            img.style.opacity = '1';
+          }, { once: true });
           img.addEventListener('error', () => { img.style.opacity = '0'; }, { once: true });
           observer.unobserve(img);
         });

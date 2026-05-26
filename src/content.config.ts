@@ -14,6 +14,7 @@ const sites = defineCollection({
     education: z.boolean(),
     private: z.boolean(),
     loginRequired: z.boolean().default(false),
+    pricing: z.enum(['free', 'freemium', 'paid']).default('free'),
     previewMood: z.enum([
       '3d',
       'map',

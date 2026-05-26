@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="5" fill="#1A1916"/>
-  <rect x="4" y="4" width="11" height="11" rx="2" fill="#B85C00"/>
-  <rect x="17" y="4" width="11" height="11" rx="2" fill="#B85C00" opacity="0.55"/>
-  <rect x="4" y="17" width="11" height="11" rx="2" fill="#B85C00" opacity="0.55"/>
-  <rect x="17" y="17" width="11" height="11" rx="2" fill="#B85C00"/>
+  <rect width="32" height="32" rx="7" fill="#2563EB"/>
+  <!-- ◈ — outer diamond -->
+  <path d="M16 4 L27.5 16 L16 28 L4.5 16 Z"
+        fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- ◈ — inner square -->
+  <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="white"/>
 </svg>

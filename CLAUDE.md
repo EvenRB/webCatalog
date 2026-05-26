@@ -40,10 +40,13 @@ tags: ["tag1", "tag2"]       # min 2, max 6, lowercase
 education: true
 private: false
 loginRequired: false
+pricing: "free"               # "free" | "freemium" | "paid" — defaults to "free"
 previewMood: "science"        # see valid values below
 ```
 
 **Valid previewMood values:** `3d` · `map` · `science` · `medical` · `code` · `design` · `ai` · `data` · `writing` · `video` · `research` · `utility` · `image` · `default`
+
+**Pricing values:** `free` (no badge) → subtle green FREE pill · `freemium` → amber FREE+ pill · `paid` → red PAID pill
 
 ## Astro 6 Notes
 - Content config lives at `src/content.config.ts` — not `src/content/config.ts`

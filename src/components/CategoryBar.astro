@@ -9,23 +9,42 @@ const { categories, counts, total } = Astro.props;
 ---
 
 <div
-  id="category-bar"
-  class="sticky z-40 flex items-center gap-0.5 px-5 overflow-x-auto border-b"
-  style="top: var(--header-h); height: var(--catbar-h); border-color: var(--line); background: var(--bg); scrollbar-width: none;"
+  class="catbar-wrap sticky z-40 border-b"
+  style="top: var(--header-h); background: var(--bg); border-color: var(--line);"
 >
-  <button class="cat-pill cat-pill--active" data-cat="all">
-    All <span class="cat-count">{total}</span>
-  </button>
-
-  {categories.map(cat => (
-    <button class="cat-pill" data-cat={cat}>
-      {cat} <span class="cat-count">{counts[cat] ?? 0}</span>
+  <div
+    id="category-bar"
+    class="flex items-center gap-0.5 px-5 overflow-x-auto"
+    style="height: var(--catbar-h); scrollbar-width: none;"
+  >
+    <button class="cat-pill cat-pill--active" data-cat="all">
+      <span class="text-no">Alle</span><span class="text-en">All</span>
+      <span class="cat-count">{total}</span>
     </button>
-  ))}
+
+    {categories.map(cat => (
+      <button class="cat-pill" data-cat={cat}>
+        {cat} <span class="cat-count">{counts[cat] ?? 0}</span>
+      </button>
+    ))}
+  </div>
+  <div class="catbar-fade-right" aria-hidden="true"></div>
 </div>
 
 <style>
+  .catbar-wrap { position: relative; }
+
   #category-bar::-webkit-scrollbar { display: none; }
+
+  .catbar-fade-right {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    background: linear-gradient(to left, var(--bg), transparent);
+  }
 
   .cat-pill {
     height: 28px;
@@ -61,6 +80,7 @@ const { categories, counts, total } = Astro.props;
 
 <script>
   function initCategoryBar() {
+    const wrap  = document.querySelector('.catbar-wrap');
     const bar   = document.getElementById('category-bar');
     const grid  = document.getElementById('card-grid');
     if (!bar || !grid) return;
@@ -71,6 +91,10 @@ const { categories, counts, total } = Astro.props;
     const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
 
     let activeCategory = 'all';
+
+    function getLang() {
+      return document.documentElement.getAttribute('data-lang') ?? 'no';
+    }
 
     function applyFilters() {
       const term = (searchInput?.value ?? '').toLowerCase().trim();
@@ -90,9 +114,12 @@ const { categories, counts, total } = Astro.props;
       });
 
       if (countEl) {
-        countEl.textContent = visible === cards.length
-          ? `${cards.length} sites`
-          : `${visible} of ${cards.length}`;
+        const lang = getLang();
+        countEl.innerHTML = visible === cards.length
+          ? `${cards.length} <span class="text-no">sider</span><span class="text-en">sites</span>`
+          : lang === 'no'
+            ? `${visible} av ${cards.length}`
+            : `${visible} of ${cards.length}`;
       }
     }
 
@@ -105,6 +132,13 @@ const { categories, counts, total } = Astro.props;
     });
 
     searchInput?.addEventListener('input', applyFilters);
+
+    // Hide right fade when scrolled to end
+    bar.addEventListener('scroll', () => {
+      const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4;
+      const fade = wrap?.querySelector<HTMLElement>('.catbar-fade-right');
+      if (fade) fade.style.opacity = atEnd ? '0' : '1';
+    }, { passive: true });
   }
 
   initCategoryBar();

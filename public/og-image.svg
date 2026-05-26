@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#FAFAF9"/>
+
+  <!-- Subtle dot-grid texture -->
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#E8E6E1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Left blue accent bar -->
+  <rect width="8" height="630" fill="#2563EB"/>
+
+  <!-- ◈ logo badge -->
+  <rect x="100" y="190" width="72" height="72" rx="14" fill="#2563EB"/>
+  <path d="M136 202 L160 226 L136 250 L112 226 Z"
+        fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="124" y="214" width="24" height="24" rx="3" fill="white"/>
+
+  <!-- Title -->
+  <text x="100" y="328"
+        font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="74" font-weight="700" fill="#0F0F0E" letter-spacing="-2">Web Catalog</text>
+
+  <!-- Tagline NO -->
+  <text x="100" y="384"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-size="26" fill="#6B6966">
+    En kuratert nettstedskatalog for skole og personlig bruk.
+  </text>
+
+  <!-- URL -->
+  <text x="100" y="490"
+        font-family="ui-monospace, 'DM Mono', 'Courier New', monospace"
+        font-size="20" fill="#2563EB">web-catalog-lemon.vercel.app</text>
+
+  <!-- ── Card illustrations (right panel) ───────────────────────── -->
+
+  <!-- Card 1,1  science blue -->
+  <g transform="translate(820,40)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#EBF5FB"/>
+    <rect y="34" width="148" height="8" fill="#EBF5FB"/>
+    <circle cx="16" cy="92" r="7" fill="#EBF5FB"/>
+    <rect x="28" y="57" width="82" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="50" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="118" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 1,2  code green -->
+  <g transform="translate(982,40)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#EAF3E8"/>
+    <rect y="34" width="148" height="8" fill="#EAF3E8"/>
+    <circle cx="16" cy="92" r="7" fill="#EAF3E8"/>
+    <rect x="28" y="57" width="68" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="60" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="100" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 2,1  ai purple -->
+  <g transform="translate(820,162)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#F3E5F5"/>
+    <rect y="34" width="148" height="8" fill="#F3E5F5"/>
+    <circle cx="16" cy="92" r="7" fill="#F3E5F5"/>
+    <rect x="28" y="57" width="90" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="44" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="124" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 2,2  design orange -->
+  <g transform="translate(982,162)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#FFF3E0"/>
+    <rect y="34" width="148" height="8" fill="#FFF3E0"/>
+    <circle cx="16" cy="92" r="7" fill="#FFF3E0"/>
+    <rect x="28" y="57" width="74" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="56" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="108" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 3,1  data indigo -->
+  <g transform="translate(820,284)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#E8EAF6"/>
+    <rect y="34" width="148" height="8" fill="#E8EAF6"/>
+    <circle cx="16" cy="92" r="7" fill="#E8EAF6"/>
+    <rect x="28" y="57" width="58" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="76" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="114" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 3,2  research teal -->
+  <g transform="translate(982,284)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#E0F2F1"/>
+    <rect y="34" width="148" height="8" fill="#E0F2F1"/>
+    <circle cx="16" cy="92" r="7" fill="#E0F2F1"/>
+    <rect x="28" y="57" width="96" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="40" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="128" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 4,1  writing yellow -->
+  <g transform="translate(820,406)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#FFFDE7"/>
+    <rect y="34" width="148" height="8" fill="#FFFDE7"/>
+    <circle cx="16" cy="92" r="7" fill="#FFFDE7"/>
+    <rect x="28" y="57" width="78" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="52" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="106" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Card 4,2  video pink -->
+  <g transform="translate(982,406)">
+    <rect width="148" height="108" rx="8" fill="white" stroke="#E8E6E1" stroke-width="1.5"/>
+    <rect width="148" height="42" rx="8" fill="#FCE4EC"/>
+    <rect y="34" width="148" height="8" fill="#FCE4EC"/>
+    <circle cx="16" cy="92" r="7" fill="#FCE4EC"/>
+    <rect x="28" y="57" width="86" height="7" rx="3.5" fill="#E8E6E1"/>
+    <rect x="28" y="70" width="48" height="5" rx="2.5" fill="#D1CEC9"/>
+    <rect x="12" y="84" width="120" height="5" rx="2.5" fill="#F0EEE9"/>
+  </g>
+
+  <!-- Fade mask over the card grid (right edge) -->
+  <defs>
+    <linearGradient id="rfade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FAFAF9" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FAFAF9" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1100" y="0" width="100" height="630" fill="url(#rfade)"/>
+</svg>
