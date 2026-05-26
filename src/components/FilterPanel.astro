@@ -1,0 +1,299 @@
+---
+interface Props {
+  categories: string[];
+  counts: Record<string, number>;
+  total: number;
+}
+
+const { categories, counts, total } = Astro.props;
+---
+
+<aside id="filter-panel">
+  <!-- Access section -->
+  <section class="fp-section">
+    <h3 class="fp-label">
+      <span class="text-no">Tilgang</span>
+      <span class="text-en">Access</span>
+    </h3>
+    <div class="fp-group">
+      <button class="fp-btn" data-access-filter="free">
+        <span class="fp-btn-text">
+          <span class="text-no">Gratis</span><span class="text-en">Free</span>
+        </span>
+      </button>
+      <button class="fp-btn" data-access-filter="login">
+        <span class="fp-btn-text">Login</span>
+      </button>
+      <button class="fp-btn" data-access-filter="paid">
+        <span class="fp-btn-text">Paid</span>
+      </button>
+    </div>
+  </section>
+
+  <span class="fp-divider" aria-hidden="true"></span>
+
+  <!-- Category section -->
+  <section class="fp-section">
+    <h3 class="fp-label">
+      <span class="text-no">Kategori</span>
+      <span class="text-en">Category</span>
+    </h3>
+    <div class="fp-group">
+      <button class="fp-btn fp-btn--active" data-cat="all">
+        <span class="fp-btn-text">
+          <span class="text-no">Alle</span><span class="text-en">All</span>
+        </span>
+        <span class="fp-count">{total}</span>
+      </button>
+      {categories.map(cat => (
+        <button class="fp-btn" data-cat={cat}>
+          <span class="fp-btn-text">{cat}</span>
+          <span class="fp-count">{counts[cat] ?? 0}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+</aside>
+
+<style>
+  /* ── Desktop sidebar ── */
+  #filter-panel {
+    width: 196px;
+    flex-shrink: 0;
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid var(--line);
+    padding: 12px 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-mid) transparent;
+    background: var(--bg);
+  }
+
+  .fp-section {
+    padding: 0 10px;
+  }
+
+  .fp-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-subtle);
+    padding: 12px 6px 5px;
+    margin: 0;
+  }
+
+  .fp-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .fp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: var(--pill-radius);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-align: left;
+    transition: background 0.1s, color 0.1s;
+    gap: 4px;
+  }
+  .fp-btn:hover {
+    background: var(--pill-bg);
+    color: var(--fg);
+  }
+  .fp-btn--active {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .fp-btn-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fp-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .fp-divider {
+    display: block;
+    height: 1px;
+    background: var(--line);
+    margin: 10px 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── Mobile: horizontal scroll bar ── */
+  @media (max-width: 768px) {
+    #filter-panel {
+      width: 100%;
+      height: var(--catbar-h);
+      flex-direction: row;
+      align-items: center;
+      position: sticky;
+      top: var(--header-h);
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 0;
+      scrollbar-width: none;
+      z-index: 40;
+    }
+    #filter-panel::-webkit-scrollbar { display: none; }
+
+    .fp-section {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .fp-label { display: none; }
+
+    .fp-group {
+      flex-direction: row;
+      gap: 2px;
+    }
+
+    .fp-btn {
+      width: auto;
+      height: 27px;
+      padding: 0 10px;
+      font-size: 12px;
+      flex-shrink: 0;
+      justify-content: center;
+    }
+
+    .fp-count { display: none; }
+
+    .fp-divider {
+      width: 1px;
+      height: 18px;
+      margin: 0 6px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+  }
+</style>
+
+<script>
+  function initFilterPanel() {
+    const panel = document.getElementById('filter-panel');
+    const grid  = document.getElementById('card-grid');
+    if (!panel || !grid) return;
+
+    const catBtns    = panel.querySelectorAll<HTMLButtonElement>('[data-cat]');
+    const accessBtns = panel.querySelectorAll<HTMLButtonElement>('[data-access-filter]');
+    const cards      = [...grid.querySelectorAll<HTMLElement>('[data-category]')];
+    const countEl    = document.getElementById('result-count');
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+
+    let activeCategory = 'all';
+    let activeAccess   = 'all';
+
+    function getLang() {
+      return document.documentElement.getAttribute('data-lang') ?? 'no';
+    }
+
+    function getCardAccess(card: HTMLElement): 'free' | 'login' | 'paid' {
+      const pricing = card.dataset['pricing'] ?? 'free';
+      const access  = card.dataset['access']  ?? 'nologin';
+      if (pricing === 'paid') return 'paid';
+      if (access  === 'login') return 'login';
+      return 'free';
+    }
+
+    function applyFilters() {
+      const term = (searchInput?.value ?? '').toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const catMatch    = activeCategory === 'all' || card.dataset['category'] === activeCategory;
+        const accessMatch = activeAccess   === 'all' || getCardAccess(card) === activeAccess;
+        const searchMatch = !term || [
+          card.dataset['name']        ?? '',
+          card.dataset['description'] ?? '',
+          card.dataset['tags']        ?? '',
+        ].some(s => s.toLowerCase().includes(term));
+
+        const show = catMatch && accessMatch && searchMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        const lang = getLang();
+        countEl.innerHTML = visible === cards.length
+          ? `${cards.length} <span class="text-no">sider</span><span class="text-en">sites</span>`
+          : lang === 'no'
+            ? `${visible} av ${cards.length}`
+            : `${visible} of ${cards.length}`;
+      }
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset['cat'] ?? 'all';
+        catBtns.forEach(b => b.classList.toggle('fp-btn--active', b === btn));
+        applyFilters();
+      });
+    });
+
+    const accessColors: Record<string, [string, string]> = {
+      free:  ['var(--badge-free-bg)',  'var(--badge-free-fg)'],
+      login: ['var(--badge-login-bg)', 'var(--badge-login-fg)'],
+      paid:  ['var(--badge-paid-bg)',  'var(--badge-paid-fg)'],
+    };
+
+    function syncAccessBtns() {
+      accessBtns.forEach(b => {
+        const f = b.dataset['accessFilter'] ?? '';
+        if (activeAccess !== 'all' && f === activeAccess) {
+          const [bg, fg] = accessColors[f] ?? ['var(--accent)', 'var(--accent-fg)'];
+          b.style.background = bg;
+          b.style.color      = fg;
+        } else {
+          b.style.background = 'transparent';
+          b.style.color      = 'var(--fg-muted)';
+        }
+      });
+    }
+
+    accessBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset['accessFilter'] ?? 'all';
+        activeAccess = activeAccess === f ? 'all' : f;
+        syncAccessBtns();
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+  }
+
+  initFilterPanel();
+</script>

@@ -1,6 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
-import CategoryBar from '../components/CategoryBar.astro';
+import FilterPanel from '../components/FilterPanel.astro';
 import SiteCard from '../components/SiteCard.astro';
 import { getAllSites, getCategories } from '../lib/sites';
 
@@ -14,80 +14,95 @@ for (const site of sites) {
 ---
 
 <Layout title="Web Catalog" siteCount={sites.length}>
-  <CategoryBar categories={categories} counts={counts} total={sites.length} />
+  <div class="layout-shell">
+    <FilterPanel categories={categories} counts={counts} total={sites.length} />
 
-  <!-- Intro -->
-  <div class="border-b" style="border-color: var(--line);">
-    <div class="max-w-[1280px] mx-auto px-6 py-5">
-      <div class="text-no" style="max-width: 620px;">
-        <p class="font-semibold mb-1" style="font-size: 14px; color: var(--fg);">
-          Hva er Web Catalog?
-        </p>
-        <p style="font-size: 13px; color: var(--fg-muted); line-height: 1.65;">
-          En kuratert samling av {sites.length}+ nyttige nettsteder for skole og personlig bruk —
-          samlet på ett sted slik at du slipper å søke rundt. Nettstedene er sortert i kategorier
-          og merket med tilgangsinformasjon (gratis, login påkrevd, betalt). Bruk søkefeltet eller
-          velg en kategori for å finne det du trenger raskt.
-        </p>
+    <div class="layout-main">
+      <!-- Intro -->
+      <div class="border-b px-6 py-5" style="border-color: var(--line);">
+        <div class="text-no" style="max-width: 580px;">
+          <p class="font-semibold mb-1" style="font-size: 13px; color: var(--fg);">Hva er Web Catalog?</p>
+          <p style="font-size: 12.5px; color: var(--fg-muted); line-height: 1.65;">
+            En kuratert samling av {sites.length}+ nyttige nettsteder for skole og personlig bruk —
+            samlet på ett sted. Nettstedene er sortert i kategorier og merket med tilgangsinfo
+            (gratis, login påkrevd, betalt). Bruk søkefeltet eller velg en kategori til venstre.
+          </p>
+        </div>
+        <div class="text-en" style="max-width: 580px;">
+          <p class="font-semibold mb-1" style="font-size: 13px; color: var(--fg);">What is Web Catalog?</p>
+          <p style="font-size: 12.5px; color: var(--fg-muted); line-height: 1.65;">
+            A hand-picked collection of {sites.length}+ useful websites for school and personal use —
+            all in one place. Sites are organised by category and labelled with access info
+            (free, login required, paid). Use the search bar or pick a category on the left.
+          </p>
+        </div>
       </div>
-      <div class="text-en" style="max-width: 620px;">
-        <p class="font-semibold mb-1" style="font-size: 14px; color: var(--fg);">
-          What is Web Catalog?
-        </p>
-        <p style="font-size: 13px; color: var(--fg-muted); line-height: 1.65;">
-          A hand-picked collection of {sites.length}+ useful websites for school and personal use —
-          all in one place so you stop searching and start working. Sites are organised by category
-          and labelled with access info (free, login required, paid). Use the search bar or pick a
-          category to find what you need fast.
-        </p>
+
+      <!-- Grid header -->
+      <div class="flex items-center justify-between px-6 pt-5 pb-3">
+        <span class="text-[13px] font-semibold uppercase tracking-[0.06em]" style="color: var(--fg-muted);">
+          <span class="text-no">Alle sider</span>
+          <span class="text-en">All Sites</span>
+        </span>
+        <div class="flex items-center gap-3">
+          <span
+            id="result-count"
+            class="text-[12px]"
+            style="color: var(--fg-muted); font-family: var(--font-mono);"
+          >
+            {sites.length} <span class="text-no">sider</span><span class="text-en">sites</span>
+          </span>
+          <button
+            id="sort-toggle"
+            class="text-[11px] font-medium cursor-pointer border rounded px-2 py-0.5"
+            style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
+            data-dir="asc"
+          >A→Z</button>
+        </div>
+      </div>
+
+      <!-- Card grid -->
+      <div class="px-6 pb-10">
+        <div
+          id="card-grid"
+          class="grid gap-px overflow-hidden"
+          style="background: var(--line); border: 1px solid var(--line); border-radius: var(--card-radius);"
+        >
+          {sites.map(site => (
+            <SiteCard site={site.data} />
+          ))}
+        </div>
       </div>
     </div>
   </div>
-
-  <main class="max-w-[1280px] mx-auto px-6 py-6">
-    <div class="flex items-center justify-between mb-4">
-      <span
-        class="text-[13px] font-semibold uppercase tracking-[0.06em]"
-        style="color: var(--fg-muted);"
-      >
-        <span class="text-no">Alle sider</span>
-        <span class="text-en">All Sites</span>
-      </span>
-      <div class="flex items-center gap-3">
-        <span
-          id="result-count"
-          class="text-[12px]"
-          style="color: var(--fg-muted); font-family: var(--font-mono);"
-        >
-          {sites.length} <span class="text-no">sider</span><span class="text-en">sites</span>
-        </span>
-        <button
-          id="sort-toggle"
-          class="text-[11px] font-medium cursor-pointer border rounded px-2 py-0.5"
-          style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
-          data-dir="asc"
-          title="Sort order"
-        >A→Z</button>
-      </div>
-    </div>
-
-    <div
-      id="card-grid"
-      class="grid grid-cols-3 gap-px overflow-hidden"
-      style="background: var(--line); border: 1px solid var(--line); border-radius: var(--card-radius);"
-    >
-      {sites.map(site => (
-        <SiteCard site={site.data} />
-      ))}
-    </div>
-  </main>
 </Layout>
 
 <style>
-  @media (max-width: 1024px) {
+  .layout-shell {
+    display: flex;
+    min-height: calc(100vh - var(--header-h));
+    align-items: flex-start;
+  }
+
+  .layout-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Grid columns based on available space next to sidebar */
+  #card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 1200px) {
     #card-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) {
+
+  /* Mobile: sidebar becomes top bar, full width grid */
+  @media (max-width: 768px) {
+    .layout-shell { flex-direction: column; }
+    #card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
     #card-grid { grid-template-columns: 1fr; }
   }
 </style>
