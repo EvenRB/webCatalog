@@ -16,17 +16,36 @@ for (const site of sites) {
 <Layout title="Web Catalog" siteCount={sites.length}>
   <CategoryBar categories={categories} counts={counts} total={sites.length} />
 
-  <div class="max-w-[1280px] mx-auto px-6 py-3 border-b" style="border-color: var(--line);">
-    <p class="text-no" style="font-size: 13px; color: var(--fg-muted); margin: 0; line-height: 1.6;">
-      En kuratert nettstedskatalog for skole og personlig bruk. Finn nyttige verktøy, ressurser og læringsplattformer ved å søke eller velge en kategori.
-    </p>
-    <p class="text-en" style="font-size: 13px; color: var(--fg-muted); margin: 0; line-height: 1.6;">
-      A curated web catalog for school and personal use. Find useful tools, resources, and learning platforms by searching or selecting a category.
-    </p>
+  <!-- Intro -->
+  <div class="border-b" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-6 py-5">
+      <div class="text-no" style="max-width: 620px;">
+        <p class="font-semibold mb-1" style="font-size: 14px; color: var(--fg);">
+          Hva er Web Catalog?
+        </p>
+        <p style="font-size: 13px; color: var(--fg-muted); line-height: 1.65;">
+          En kuratert samling av {sites.length}+ nyttige nettsteder for skole og personlig bruk —
+          samlet på ett sted slik at du slipper å søke rundt. Nettstedene er sortert i kategorier
+          og merket med tilgangsinformasjon (gratis, login påkrevd, betalt). Bruk søkefeltet eller
+          velg en kategori for å finne det du trenger raskt.
+        </p>
+      </div>
+      <div class="text-en" style="max-width: 620px;">
+        <p class="font-semibold mb-1" style="font-size: 14px; color: var(--fg);">
+          What is Web Catalog?
+        </p>
+        <p style="font-size: 13px; color: var(--fg-muted); line-height: 1.65;">
+          A hand-picked collection of {sites.length}+ useful websites for school and personal use —
+          all in one place so you stop searching and start working. Sites are organised by category
+          and labelled with access info (free, login required, paid). Use the search bar or pick a
+          category to find what you need fast.
+        </p>
+      </div>
+    </div>
   </div>
 
   <main class="max-w-[1280px] mx-auto px-6 py-6">
-    <div class="flex items-baseline justify-between mb-4">
+    <div class="flex items-center justify-between mb-4">
       <span
         class="text-[13px] font-semibold uppercase tracking-[0.06em]"
         style="color: var(--fg-muted);"
@@ -35,6 +54,13 @@ for (const site of sites) {
         <span class="text-en">All Sites</span>
       </span>
       <div class="flex items-center gap-3">
+        <span
+          id="result-count"
+          class="text-[12px]"
+          style="color: var(--fg-muted); font-family: var(--font-mono);"
+        >
+          {sites.length} <span class="text-no">sider</span><span class="text-en">sites</span>
+        </span>
         <button
           id="sort-toggle"
           class="text-[11px] font-medium cursor-pointer border rounded px-2 py-0.5"

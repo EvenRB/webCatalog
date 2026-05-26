@@ -14,9 +14,24 @@ const { categories, counts, total } = Astro.props;
 >
   <div
     id="category-bar"
-    class="flex items-center gap-0.5 px-5 overflow-x-auto"
+    class="flex items-center gap-0.5 px-4 overflow-x-auto"
     style="height: var(--catbar-h); scrollbar-width: none;"
   >
+    <!-- Access filter pills -->
+    <button class="access-pill" data-access-filter="free">
+      <span class="text-no">Gratis</span><span class="text-en">Free</span>
+    </button>
+    <button class="access-pill" data-access-filter="login">
+      LOGIN
+    </button>
+    <button class="access-pill" data-access-filter="paid">
+      PAID
+    </button>
+
+    <!-- Separator -->
+    <span class="catbar-sep" aria-hidden="true"></span>
+
+    <!-- Category pills -->
     <button class="cat-pill cat-pill--active" data-cat="all">
       <span class="text-no">Alle</span><span class="text-en">All</span>
       <span class="cat-count">{total}</span>
@@ -39,18 +54,27 @@ const { categories, counts, total } = Astro.props;
   .catbar-fade-right {
     pointer-events: none;
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    top: 0; right: 0; bottom: 0;
     width: 56px;
     background: linear-gradient(to left, var(--bg), transparent);
   }
 
-  .cat-pill {
-    height: 28px;
-    padding: 0 10px;
+  .catbar-sep {
+    display: inline-block;
+    width: 1px;
+    height: 18px;
+    background: var(--line-mid);
+    flex-shrink: 0;
+    margin: 0 6px;
+    align-self: center;
+  }
+
+  .cat-pill,
+  .access-pill {
+    height: 26px;
+    padding: 0 9px;
     border-radius: var(--pill-radius);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     color: var(--fg-muted);
     white-space: nowrap;
@@ -59,11 +83,13 @@ const { categories, counts, total } = Astro.props;
     background: transparent;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     transition: background 0.12s, color 0.12s;
     flex-shrink: 0;
+    letter-spacing: 0.02em;
   }
-  .cat-pill:hover {
+  .cat-pill:hover,
+  .access-pill:hover {
     background: var(--pill-bg);
     color: var(--fg);
   }
@@ -80,20 +106,30 @@ const { categories, counts, total } = Astro.props;
 
 <script>
   function initCategoryBar() {
-    const wrap  = document.querySelector('.catbar-wrap');
+    const wrap  = document.querySelector<HTMLElement>('.catbar-wrap');
     const bar   = document.getElementById('category-bar');
     const grid  = document.getElementById('card-grid');
     if (!bar || !grid) return;
 
-    const pills       = bar.querySelectorAll<HTMLButtonElement>('.cat-pill');
+    const catPills    = bar.querySelectorAll<HTMLButtonElement>('[data-cat]');
+    const accessPills = bar.querySelectorAll<HTMLButtonElement>('[data-access-filter]');
     const cards       = [...grid.querySelectorAll<HTMLElement>('[data-category]')];
     const countEl     = document.getElementById('result-count');
     const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
 
     let activeCategory = 'all';
+    let activeAccess   = 'all';
 
     function getLang() {
       return document.documentElement.getAttribute('data-lang') ?? 'no';
+    }
+
+    function getCardAccess(card: HTMLElement): 'free' | 'login' | 'paid' {
+      const pricing = card.dataset['pricing'] ?? 'free';
+      const access  = card.dataset['access']  ?? 'nologin';
+      if (pricing === 'paid') return 'paid';
+      if (access  === 'login') return 'login';
+      return 'free';
     }
 
     function applyFilters() {
@@ -102,13 +138,14 @@ const { categories, counts, total } = Astro.props;
 
       cards.forEach(card => {
         const catMatch    = activeCategory === 'all' || card.dataset['category'] === activeCategory;
+        const accessMatch = activeAccess   === 'all' || getCardAccess(card) === activeAccess;
         const searchMatch = !term || [
           card.dataset['name']        ?? '',
           card.dataset['description'] ?? '',
           card.dataset['tags']        ?? '',
         ].some(s => s.toLowerCase().includes(term));
 
-        const show = catMatch && searchMatch;
+        const show = catMatch && accessMatch && searchMatch;
         card.style.display = show ? '' : 'none';
         if (show) visible++;
       });
@@ -123,10 +160,41 @@ const { categories, counts, total } = Astro.props;
       }
     }
 
-    pills.forEach(pill => {
+    // Category pills
+    catPills.forEach(pill => {
       pill.addEventListener('click', () => {
         activeCategory = pill.dataset['cat'] ?? 'all';
-        pills.forEach(p => p.classList.toggle('cat-pill--active', p === pill));
+        catPills.forEach(p => p.classList.toggle('cat-pill--active', p === pill));
+        applyFilters();
+      });
+    });
+
+    // Access filter pills — click active again to deselect
+    const accessColors: Record<string, [string, string]> = {
+      free:  ['var(--badge-free-bg)',  'var(--badge-free-fg)'],
+      login: ['var(--badge-login-bg)', 'var(--badge-login-fg)'],
+      paid:  ['var(--badge-paid-bg)',  'var(--badge-paid-fg)'],
+    };
+
+    function syncAccessPills() {
+      accessPills.forEach(p => {
+        const f = p.dataset['accessFilter'] ?? '';
+        if (activeAccess !== 'all' && f === activeAccess) {
+          const [bg, fg] = accessColors[f] ?? ['var(--accent)', 'var(--accent-fg)'];
+          p.style.background = bg;
+          p.style.color      = fg;
+        } else {
+          p.style.background = 'transparent';
+          p.style.color      = 'var(--fg-muted)';
+        }
+      });
+    }
+
+    accessPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const f = pill.dataset['accessFilter'] ?? 'all';
+        activeAccess = activeAccess === f ? 'all' : f;
+        syncAccessPills();
         applyFilters();
       });
     });
@@ -136,7 +204,7 @@ const { categories, counts, total } = Astro.props;
     // Hide right fade when scrolled to end
     bar.addEventListener('scroll', () => {
       const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4;
-      const fade = wrap?.querySelector<HTMLElement>('.catbar-fade-right');
+      const fade  = wrap?.querySelector<HTMLElement>('.catbar-fade-right');
       if (fade) fade.style.opacity = atEnd ? '0' : '1';
     }, { passive: true });
   }

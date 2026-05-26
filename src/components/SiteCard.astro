@@ -15,12 +15,16 @@ const purposes: string[] = [];
 if (site.education) purposes.push('education');
 if (site.private)   purposes.push('private');
 
-const pricingLabel = site.pricing === 'free' ? 'FREE' : site.pricing === 'freemium' ? 'FREE+' : 'PAID';
-const pricingTitle = site.pricing === 'free'
-  ? 'Free to use'
-  : site.pricing === 'freemium'
-  ? 'Free tier with paid options'
-  : 'Paid service';
+// LOGIN takes priority over FREE; PAID always shows PAID regardless of login
+const badge = (() => {
+  if (site.pricing === 'paid')
+    return { label: 'PAID',  bg: 'var(--badge-paid-bg)',  fg: 'var(--badge-paid-fg)',  title: 'Paid service' };
+  if (site.loginRequired)
+    return { label: 'LOGIN', bg: 'var(--badge-login-bg)', fg: 'var(--badge-login-fg)', title: 'Account required to access' };
+  if (site.pricing === 'freemium')
+    return { label: 'FREE+', bg: 'var(--badge-login-bg)', fg: 'var(--badge-login-fg)', title: 'Free with paid options' };
+  return   { label: 'FREE',  bg: 'var(--badge-free-bg)',  fg: 'var(--badge-free-fg)',  title: 'Free to use' };
+})();
 ---
 
 <a
@@ -86,9 +90,9 @@ const pricingTitle = site.pricing === 'free'
         {site.domain}
       </span>
       <span
-        title={pricingTitle}
-        style={`font-size: 9px; font-weight: 700; letter-spacing: 0.05em; padding: 1px 5px; border-radius: 3px; background: var(--badge-${site.pricing}-bg); color: var(--badge-${site.pricing}-fg);`}
-      >{pricingLabel}</span>
+        title={badge.title}
+        style={`font-size: 9px; font-weight: 700; letter-spacing: 0.05em; padding: 1px 5px; border-radius: 3px; background: ${badge.bg}; color: ${badge.fg};`}
+      >{badge.label}</span>
     </div>
 
     <p class="line-clamp-2 leading-relaxed" style="font-size: 12px; color: var(--fg-muted); margin-top: 2px;">
