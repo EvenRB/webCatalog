@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  --bg:        #FAFAF9;
+  --bg-card:   #FFFFFF;
+  --fg:        #0F0F0E;
+  --fg-muted:  #6B6966;
+  --fg-subtle: #A09D99;
+  --accent:    #2563EB;
+  --accent-fg: #FFFFFF;
+  --line:      #E8E6E1;
+  --line-mid:  #D1CEC9;
+  --pill-bg:        #F0EEE9;
+  --pill-fg:        #3D3A35;
+  --bg-card-hover:  #FDFCFB;
+
+  --font-mono: 'DM Mono', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --header-h:    56px;
+  --catbar-h:    44px;
+  --card-radius: 8px;
+  --pill-radius: 4px;
+}
+
+[data-mode="dark"] {
+  --bg:        #111110;
+  --bg-card:   #1C1C1B;
+  --fg:        #F0EDE8;
+  --fg-muted:  #9A9690;
+  --fg-subtle: #5C5956;
+  --accent:    #3B82F6;
+  --accent-fg: #FFFFFF;
+  --line:      #2A2927;
+  --line-mid:  #3A3835;
+  --pill-bg:        #242321;
+  --pill-fg:        #C8C4BE;
+  --bg-card-hover:  #242321;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   PREVIEW ART
+   ============================================================ */
+
+.preview-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pa-science  { --pa-bg: #EBF5FB; --pa-a: #2196F3; --pa-b: #1565C0; background: var(--pa-bg); }
+.pa-code     { --pa-bg: #EAF3E8; --pa-a: #388E3C; --pa-b: #1B5E20; background: var(--pa-bg); }
+.pa-ai       { --pa-bg: #F3E5F5; --pa-a: #8E24AA; --pa-b: #4A148C; background: var(--pa-bg); }
+.pa-design   { --pa-bg: #FFF3E0; --pa-a: #F57C00; --pa-b: #E65100; background: var(--pa-bg); }
+.pa-data     { --pa-bg: #E8EAF6; --pa-a: #5C6BC0; --pa-b: #1A237E; background: var(--pa-bg); }
+.pa-medical  { --pa-bg: #FFEBEE; --pa-a: #E53935; --pa-b: #B71C1C; background: var(--pa-bg); }
+.pa-research { --pa-bg: #E0F2F1; --pa-a: #00796B; --pa-b: #004D40; background: var(--pa-bg); }
+.pa-utility  { --pa-bg: #F5F5F5; --pa-a: #757575; --pa-b: #424242; background: var(--pa-bg); }
+.pa-map      { --pa-bg: #E8F5E9; --pa-a: #388E3C; --pa-b: #1B5E20; background: var(--pa-bg); }
+.pa-3d       { --pa-bg: #EDE7F6; --pa-a: #5E35B1; --pa-b: #311B92; background: var(--pa-bg); }
+.pa-writing  { --pa-bg: #FFFDE7; --pa-a: #F9A825; --pa-b: #F57F17; background: var(--pa-bg); }
+.pa-video    { --pa-bg: #FCE4EC; --pa-a: #E91E63; --pa-b: #880E4F; background: var(--pa-bg); }
+.pa-image    { --pa-bg: #E3F2FD; --pa-a: #1976D2; --pa-b: #0D47A1; background: var(--pa-bg); }
+.pa-default  { --pa-bg: #F5F5F5; --pa-a: #9E9E9E; --pa-b: #616161; background: var(--pa-bg); }
+
+[data-mode="dark"] .preview-art {
+  filter: brightness(0.65) saturate(0.75);
+}

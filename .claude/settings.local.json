@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node -e \"console.log\\(require\\('./node_modules/astro/package.json'\\).version\\)\")",
+      "Bash(node *)",
+      "Bash(Remove-Item generate-sites.mjs)",
+      "Bash(Remove-Item \"src\\\\content\\\\sites\\\\favorites_26.05.2026. html.html\")",
+      "Bash(npm audit *)",
+      "Bash(npm run *)",
+      "Bash(/c/Users/afk00990/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh *)",
+      "Bash(xargs cat)",
+      "Bash(curl -s http://localhost:62239/)",
+      "Bash(npm install *)",
+      "WebFetch(domain:evenrb.vercel.app)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Read(//mnt/c/Dev/**)",
+      "Bash(npm i *)",
+      "Bash(curl -s http://localhost:4321/)",
+      "Bash(curl -s http://localhost:4322/)",
+      "Bash(git --version)",
+      "Bash(gh --version)",
+      "Bash(vercel --version)",
+      "Bash(gh auth *)",
+      "Bash(git init *)"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+---
+import Layout from '../components/Layout.astro';
+import CategoryBar from '../components/CategoryBar.astro';
+import SiteCard from '../components/SiteCard.astro';
+import { getAllSites, getCategories } from '../lib/sites';
+
+const sites      = await getAllSites();
+const categories = getCategories(sites);
+
+const counts: Record<string, number> = {};
+for (const site of sites) {
+  counts[site.data.category] = (counts[site.data.category] ?? 0) + 1;
+}
+---
+
+<Layout title="Web Catalog" siteCount={sites.length}>
+  <CategoryBar categories={categories} counts={counts} total={sites.length} />
+
+  <main class="max-w-[1280px] mx-auto px-6 py-6">
+    <div class="flex items-baseline justify-between mb-4">
+      <span
+        class="text-[13px] font-semibold uppercase tracking-[0.06em]"
+        style="color: var(--fg-muted);"
+      >All Sites</span>
+      <span
+        class="text-[12px]"
+        style="color: var(--fg-subtle); font-family: var(--font-mono);"
+      >{sites.length} results</span>
+    </div>
+
+    <div
+      id="card-grid"
+      class="grid grid-cols-3 gap-px overflow-hidden"
+      style="background: var(--line); border: 1px solid var(--line); border-radius: var(--card-radius);"
+    >
+      {sites.map(site => (
+        <SiteCard site={site.data} />
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @media (max-width: 1024px) {
+    #card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    #card-grid { grid-template-columns: 1fr; }
+  }
+</style>

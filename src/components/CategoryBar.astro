@@ -1,0 +1,111 @@
+---
+interface Props {
+  categories: string[];
+  counts: Record<string, number>;
+  total: number;
+}
+
+const { categories, counts, total } = Astro.props;
+---
+
+<div
+  id="category-bar"
+  class="sticky z-40 flex items-center gap-0.5 px-5 overflow-x-auto border-b"
+  style="top: var(--header-h); height: var(--catbar-h); border-color: var(--line); background: var(--bg); scrollbar-width: none;"
+>
+  <button class="cat-pill cat-pill--active" data-cat="all">
+    All <span class="cat-count">{total}</span>
+  </button>
+
+  {categories.map(cat => (
+    <button class="cat-pill" data-cat={cat}>
+      {cat} <span class="cat-count">{counts[cat] ?? 0}</span>
+    </button>
+  ))}
+</div>
+
+<style>
+  #category-bar::-webkit-scrollbar { display: none; }
+
+  .cat-pill {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--pill-radius);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.12s, color 0.12s;
+    flex-shrink: 0;
+  }
+  .cat-pill:hover {
+    background: var(--pill-bg);
+    color: var(--fg);
+  }
+  .cat-pill--active {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .cat-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.65;
+  }
+</style>
+
+<script>
+  function initCategoryBar() {
+    const bar   = document.getElementById('category-bar');
+    const grid  = document.getElementById('card-grid');
+    if (!bar || !grid) return;
+
+    const pills       = bar.querySelectorAll<HTMLButtonElement>('.cat-pill');
+    const cards       = [...grid.querySelectorAll<HTMLElement>('[data-category]')];
+    const countEl     = document.getElementById('result-count');
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const term = (searchInput?.value ?? '').toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const catMatch    = activeCategory === 'all' || card.dataset['category'] === activeCategory;
+        const searchMatch = !term || [
+          card.dataset['name']        ?? '',
+          card.dataset['description'] ?? '',
+          card.dataset['tags']        ?? '',
+        ].some(s => s.toLowerCase().includes(term));
+
+        const show = catMatch && searchMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        countEl.textContent = visible === cards.length
+          ? `${cards.length} sites`
+          : `${visible} of ${cards.length}`;
+      }
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.dataset['cat'] ?? 'all';
+        pills.forEach(p => p.classList.toggle('cat-pill--active', p === pill));
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+  }
+
+  initCategoryBar();
+</script>
