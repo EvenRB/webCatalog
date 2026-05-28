@@ -53,6 +53,6 @@ previewMood: "science"        # see valid values below
 - Uses glob loader: `import { glob } from 'astro/loaders'`
 
 ## Design Rules
-- No `box-shadow`
+- No `box-shadow` — except glassmorphism surfaces (`.glass-search`, `.collection-card`, `.col-cta`) where it creates the floating-glass illusion
 - No hardcoded hex in components — use CSS custom properties / Tailwind theme tokens
 - Color modes via `data-mode` attribute

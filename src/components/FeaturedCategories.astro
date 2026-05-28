@@ -2,219 +2,613 @@
 import { getAllSites } from '../lib/sites';
 
 const sites = await getAllSites();
+const total = sites.length;
 
 const counts: Record<string, number> = {};
-for (const site of sites) {
-  counts[site.data.category] = (counts[site.data.category] ?? 0) + 1;
+for (const s of sites) counts[s.data.category] = (counts[s.data.category] ?? 0) + 1;
+
+const COLLECTIONS = [
+  {
+    slug:       'realfag',
+    name:       'Realfag',
+    nameEn:     'Sciences',
+    sub:        'Matematikk · Naturfag · Simulering',
+    subEn:      'Maths · Science · Simulation',
+    categories: ['Matematikk', 'Naturfag', 'Simulering'],
+    icon:       'Σ',
+    accent:     { soft: '#EFF6FF', mid: '#1D4ED8', deep: '#1E3A8A' },
+  },
+  {
+    slug:       'sprak',
+    name:       'Språk & litteratur',
+    nameEn:     'Language & Literature',
+    sub:        'Norsk · Engelsk · Ordbøker',
+    subEn:      'Norwegian · English · Dictionaries',
+    categories: ['Språk', 'Litteratur'],
+    icon:       'α',
+    accent:     { soft: '#FFFBEB', mid: '#B45309', deep: '#78350F' },
+  },
+  {
+    slug:       'samfunn',
+    name:       'Samfunn & verden',
+    nameEn:     'Society & World',
+    sub:        'Geografi · Historie · Data',
+    subEn:      'Geography · History · Data',
+    categories: ['Geografi', 'Historie', 'Kart', 'Data'],
+    icon:       '⊕',
+    accent:     { soft: '#F0FDFA', mid: '#0F766E', deep: '#134E4A' },
+  },
+  {
+    slug:       'skapende',
+    name:       'Skapende & teknologi',
+    nameEn:     'Creative & Technology',
+    sub:        'Koding · Design · 3D · Foto',
+    subEn:      'Coding · Design · 3D · Photo',
+    categories: ['Koding', 'Design', '3D', 'Fotografi', 'Elektronikk'],
+    icon:       '◇',
+    accent:     { soft: '#F5F3FF', mid: '#7C3AED', deep: '#4C1D95' },
+  },
+];
+
+function collectionCount(col: typeof COLLECTIONS[number]): number {
+  return col.categories.reduce((sum, cat) => sum + (counts[cat] ?? 0), 0);
 }
 
-const featured = [
-  {
-    cat:    'Naturfag',
-    mood:   'science',
-    icon:   '⚗',
-    descNo: 'Biologi, kjemi, fysikk og astronomi',
-    descEn: 'Biology, chemistry, physics and astronomy',
-  },
-  {
-    cat:    'Matematikk',
-    mood:   'data',
-    icon:   'Σ',
-    descNo: 'Kalkulatorer, grafer og tallforståelse',
-    descEn: 'Calculators, graphs and number sense',
-  },
-  {
-    cat:    'Simulering',
-    mood:   '3d',
-    icon:   '◈',
-    descNo: 'Interaktive simuleringer og modeller',
-    descEn: 'Interactive simulations and models',
-  },
-  {
-    cat:    'Koding',
-    mood:   'code',
-    icon:   '⌨',
-    descNo: 'Programmering og webutvikling',
-    descEn: 'Programming and web development',
-  },
-  {
-    cat:    'Video',
-    mood:   'video',
-    icon:   '▷',
-    descNo: 'Undervisningsvideoer og forelesninger',
-    descEn: 'Educational videos and lectures',
-  },
-  {
-    cat:    'Kart',
-    mood:   'map',
-    icon:   '⊕',
-    descNo: 'Interaktive kart og geografi',
-    descEn: 'Interactive maps and geography',
-  },
-  {
-    cat:    'Oppslagsverk',
-    mood:   'research',
-    icon:   '◎',
-    descNo: 'Leksikon, fakta og referanser',
-    descEn: 'Encyclopedias, facts and references',
-  },
-  {
-    cat:    'Språk',
-    mood:   'writing',
-    icon:   'α',
-    descNo: 'Ordbøker, grammatikk og oversettelse',
-    descEn: 'Dictionaries, grammar and translation',
-  },
-] as const;
+const CHIPS = ['matematikk', 'naturfag', 'språk', 'koding', 'kart', 'biologi'];
 ---
 
-<div class="featured-wrap">
-  <p class="featured-label">
-    <span class="text-no">Utforsk etter emne</span>
-    <span class="text-en">Explore by Subject</span>
-  </p>
-  <div class="featured-grid">
-    {featured.map(item => (
-      <button class="feat-card" data-feat-cat={item.cat}>
-        <div class={`feat-icon-wrap pa-${item.mood}`}>
-          <span class="feat-icon">{item.icon}</span>
-        </div>
-        <div class="feat-body">
-          <span class="feat-name">{item.cat}</span>
-          <p class="feat-desc">
-            <span class="text-no">{item.descNo}</span>
-            <span class="text-en">{item.descEn}</span>
-          </p>
-          <span class="feat-count">
-            {counts[item.cat] ?? 0}
-            <span class="text-no"> sider</span>
-            <span class="text-en"> sites</span>
-          </span>
-        </div>
+<section class="hero-wrap">
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="hero-dots" aria-hidden="true"></div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-new">NYTT</span>
+      <span class="text-no">{total} ressurser — kuratert for skole</span>
+      <span class="text-en">{total} resources — curated for school</span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="text-no">Finn riktig ressurs<br>på sekunder.</span>
+      <span class="text-en">Find the right resource<br>in seconds.</span>
+    </h1>
+
+    <p class="hero-ingress">
+      <span class="text-no">
+        Et kuratert utvalg på {total} sider — fra kalkulatorer og simuleringer
+        til ordbøker og kildekritikk. Velg en samling under, eller søk direkte.
+      </span>
+      <span class="text-en">
+        A curated selection of {total} sites — from calculators and simulations
+        to dictionaries and media literacy. Pick a collection below, or search directly.
+      </span>
+    </p>
+
+    <div class="glass-search">
+      <span class="glass-search-icon" aria-hidden="true">⌕</span>
+      <input
+        id="hero-search"
+        type="search"
+        autocomplete="off"
+        data-count={total}
+        placeholder={`Søk i ${total} sider — f.eks. «interaktive kart»`}
+        class="hero-search-input"
+      />
+      <button class="hero-search-btn" id="hero-search-btn" type="button">
+        <span class="text-no">Søk</span>
+        <span class="text-en">Search</span>
       </button>
-    ))}
+    </div>
+
+    <div class="chips-row">
+      {CHIPS.map(chip => (
+        <button class="chip" data-chip={chip} type="button">#{chip}</button>
+      ))}
+    </div>
   </div>
-</div>
+
+  <!-- Collection cards -->
+  <div class="collections-wrap">
+    <div class="collections-grid">
+      {COLLECTIONS.map(col => {
+        const count = collectionCount(col);
+        return (
+          <button
+            class="collection-card"
+            type="button"
+            data-collection-cats={col.categories.join(',')}
+            style={`--col-soft:${col.accent.soft};--col-mid:${col.accent.mid};--col-deep:${col.accent.deep};`}
+          >
+            <div class="col-toprow">
+              <span class="col-label">
+                <span class="text-no">Samling</span>
+                <span class="text-en">Collection</span>
+              </span>
+              <span class="col-count-pill">
+                {count}
+                <span class="text-no"> sider</span>
+                <span class="text-en"> sites</span>
+              </span>
+            </div>
+
+            <div class="col-icon">{col.icon}</div>
+
+            <span class="col-title">
+              <span class="text-no">{col.name}</span>
+              <span class="text-en">{col.nameEn}</span>
+            </span>
+
+            <span class="col-sub">
+              <span class="text-no">{col.sub}</span>
+              <span class="text-en">{col.subEn}</span>
+            </span>
+
+            <div class="col-chips">
+              {col.categories.slice(0, 3).map(cat => (
+                <span class="col-chip">{cat}</span>
+              ))}
+            </div>
+
+            <span class="col-cta">
+              <span class="text-no">Utforsk samlingen →</span>
+              <span class="text-en">Open collection →</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
 <style>
-  .featured-wrap {
-    padding: 20px 24px 18px;
+  /* ── Hero wrapper ── */
+  .hero-wrap {
+    position: relative;
+    overflow: hidden;
     border-bottom: 1px solid var(--line);
   }
 
-  .featured-label {
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--fg-subtle);
-    margin: 0 0 10px;
+  .hero-mesh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 25%, rgba(124,58,237,0.32), transparent 42%),
+      radial-gradient(circle at 78% 18%, rgba(37,99,235,0.32),  transparent 45%),
+      radial-gradient(circle at 65% 90%, rgba(15,118,110,0.28), transparent 48%),
+      radial-gradient(circle at 12% 88%, rgba(244,114,182,0.22),transparent 45%),
+      linear-gradient(180deg, #FAFAF9 0%, #F5F4F1 100%);
   }
 
-  .featured-grid {
+  [data-mode="dark"] .hero-mesh {
+    background:
+      radial-gradient(circle at 18% 25%, rgba(124,58,237,0.25), transparent 42%),
+      radial-gradient(circle at 78% 18%, rgba(37,99,235,0.25),  transparent 45%),
+      radial-gradient(circle at 65% 90%, rgba(15,118,110,0.20), transparent 48%),
+      linear-gradient(180deg, #111110 0%, #0A0A09 100%);
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(15,15,14,0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  [data-mode="dark"] .hero-dots {
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  }
+
+  /* ── Hero content ── */
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 52px 40px 0;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 99px;
+    padding: 5px 12px 5px 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    margin-bottom: 20px;
+  }
+
+  [data-mode="dark"] .hero-badge {
+    background: rgba(30,30,28,0.6);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .hero-badge-new {
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .hero-h1 {
+    font-size: 48px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    max-width: 720px;
+    margin: 0 0 16px;
+  }
+
+  .hero-ingress {
+    font-size: 14px;
+    color: var(--fg-muted);
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 0 24px;
+  }
+
+  /* ── Glass search ── */
+  .glass-search {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 14px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 10px 40px -10px rgba(15,15,14,0.18),
+      0 1px 0 rgba(255,255,255,0.9) inset;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 580px;
+    margin-bottom: 14px;
+  }
+
+  [data-mode="dark"] .glass-search {
+    background: rgba(20,20,18,0.45);
+    border-color: rgba(255,255,255,0.08);
+    box-shadow:
+      0 6px 22px -8px rgba(0,0,0,0.4),
+      0 1px 0 rgba(255,255,255,0.06) inset;
+  }
+
+  .glass-search-icon {
+    font-size: 18px;
+    color: var(--fg-subtle);
+    padding: 0 6px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .hero-search-input {
+    flex: 1;
+    height: 44px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--fg);
+    font-family: var(--font-body);
+  }
+
+  .hero-search-input::placeholder { color: var(--fg-subtle); }
+
+  .hero-search-btn {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.1s;
+  }
+
+  .hero-search-btn:hover { opacity: 0.8; }
+
+  /* ── Quick chips ── */
+  .chips-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .chip {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+  }
+
+  .chip:hover {
+    background: rgba(255,255,255,0.9);
+    color: var(--fg);
+  }
+
+  [data-mode="dark"] .chip {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  [data-mode="dark"] .chip:hover {
+    background: rgba(255,255,255,0.12);
+    color: var(--fg);
+  }
+
+  /* ── Collections grid ── */
+  .collections-wrap {
+    position: relative;
+    z-index: 1;
+    padding: 0 24px 28px;
+  }
+
+  .collections-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 14px;
+    max-width: 1120px;
+    margin: 0 auto;
   }
 
-  .feat-card {
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 1px solid var(--line);
+  /* ── Collection card ── */
+  .collection-card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    backdrop-filter: blur(16px);
+    box-shadow:
+      0 6px 22px -8px rgba(15,15,14,0.12),
+      0 1px 0 rgba(255,255,255,0.9) inset;
+    min-height: 232px;
     display: flex;
     flex-direction: column;
     text-align: left;
-    padding: 0;
-    transition: transform 0.15s ease, border-color 0.15s;
-    background: var(--bg-card);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s;
   }
 
-  .feat-card:hover {
+  .collection-card:hover {
     transform: translateY(-2px);
-    border-color: var(--accent);
+    box-shadow:
+      0 12px 32px -10px rgba(15,15,14,0.18),
+      0 1px 0 rgba(255,255,255,0.9) inset;
   }
 
-  .feat-icon-wrap {
-    width: 100%;
+  @media (prefers-reduced-motion: reduce) {
+    .collection-card { transition: none; }
+    .collection-card:hover { transform: none; }
+  }
+
+  [data-mode="dark"] .collection-card {
+    background: rgba(20,20,18,0.45);
+    border-color: rgba(255,255,255,0.08);
+    box-shadow:
+      0 6px 22px -8px rgba(0,0,0,0.4),
+      0 1px 0 rgba(255,255,255,0.06) inset;
+  }
+
+  [data-mode="dark"] .collection-card:hover {
+    box-shadow:
+      0 12px 32px -10px rgba(0,0,0,0.55),
+      0 1px 0 rgba(255,255,255,0.06) inset;
+  }
+
+  /* ── Card internals ── */
+  .col-toprow {
     display: flex;
-    align-items: flex-end;
-    padding: 16px 14px 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 14px;
   }
 
-  .feat-icon {
-    font-size: 28px;
-    color: var(--pa-b);
-    line-height: 1;
-    font-style: normal;
+  .col-label,
+  .col-count-pill {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.65);
+    border-radius: 99px;
+    padding: 3px 7px;
+    color: var(--col-deep);
+    border: 1px solid color-mix(in srgb, var(--col-mid) 20%, transparent);
+    white-space: nowrap;
   }
 
-  .feat-body {
-    flex: 1;
-    padding: 10px 14px 12px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--glass-border);
+  [data-mode="dark"] .col-label,
+  [data-mode="dark"] .col-count-pill {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--fg-muted);
+  }
+
+  .col-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .feat-name {
-    font-size: 12.5px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 19px;
     font-weight: 600;
-    color: var(--fg);
-    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--col-soft) 0%, rgba(255,255,255,0.5) 100%);
+    border: 1px solid color-mix(in srgb, var(--col-mid) 20%, transparent);
+    color: var(--col-deep);
   }
 
-  .feat-desc {
+  [data-mode="dark"] .col-icon {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--fg);
+  }
+
+  .col-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    margin-bottom: 4px;
+  }
+
+  .col-sub {
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--fg-muted);
     line-height: 1.5;
-    margin: 0;
+    margin-bottom: 10px;
   }
 
-  .feat-count {
-    font-size: 10.5px;
-    font-family: var(--font-mono);
-    color: var(--fg-subtle);
-    margin-top: 4px;
+  .col-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .col-chip {
+    font-size: 10px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid color-mix(in srgb, var(--col-mid) 13%, transparent);
+    color: var(--col-deep);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  [data-mode="dark"] .col-chip {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.08);
+    color: var(--fg-muted);
+  }
+
+  .col-cta {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 7px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-fg);
+    background: var(--col-mid);
+    box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--col-mid) 40%, transparent);
+    border: none;
+    pointer-events: none;
+  }
+
+  [data-mode="dark"] .col-cta {
+    box-shadow: none;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .collections-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 768px) {
-    .featured-wrap {
-      padding: 16px 16px 14px;
-    }
-    .featured-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .feat-icon {
-      font-size: 24px;
-    }
+    .hero-content { padding: 36px 20px 0; }
+    .hero-h1 { font-size: 34px; }
+    .collections-wrap { padding: 0 16px 24px; }
+  }
+
+  @media (max-width: 500px) {
+    .hero-h1 { font-size: 28px; }
+    .collections-grid { grid-template-columns: 1fr; }
   }
 </style>
 
 <script>
-  const cards = document.querySelectorAll<HTMLButtonElement>('[data-feat-cat]');
+  // ── Search sync (hero ↔ header) ───────────────────────────────
+  const hero   = document.getElementById('hero-search')   as HTMLInputElement | null;
+  const header = document.getElementById('search-input') as HTMLInputElement | null;
 
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      const cat = card.dataset['featCat'];
-      if (!cat) return;
+  function syncSearch(from: HTMLInputElement, to: HTMLInputElement) {
+    if (to.value === from.value) return;
+    to.value = from.value;
+    to.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 
-      const filterBtn = document.querySelector<HTMLButtonElement>(`[data-cat="${cat}"]`);
-      filterBtn?.click();
+  hero?.addEventListener('input',   () => header && syncSearch(hero,   header));
+  header?.addEventListener('input', () => hero   && syncSearch(header, hero));
 
-      const catalog = document.getElementById('catalog');
-      if (catalog) {
-        const offset = parseInt(
-          getComputedStyle(document.documentElement).getPropertyValue('--header-h') || '56',
-          10
-        );
-        const top = catalog.getBoundingClientRect().top + window.scrollY - offset - 8;
-        window.scrollTo({ top, behavior: 'smooth' });
+  // ── Hero search button → scroll to catalog ───────────────────
+  document.getElementById('hero-search-btn')?.addEventListener('click', scrollToCatalog);
+
+  // ── Quick chips ───────────────────────────────────────────────
+  document.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const term = chip.dataset['chip'] ?? '';
+      if (hero) {
+        hero.value = term;
+        hero.dispatchEvent(new Event('input', { bubbles: true }));
       }
+      scrollToCatalog();
     });
   });
+
+  // ── Collection cards ──────────────────────────────────────────
+  document.querySelectorAll<HTMLElement>('[data-collection-cats]').forEach(card => {
+    card.addEventListener('click', () => {
+      const cats = (card.dataset['collectionCats'] ?? '').split(',').filter(Boolean);
+      document.dispatchEvent(
+        new CustomEvent('collection-select', { detail: { cats } })
+      );
+      scrollToCatalog();
+    });
+  });
+
+  function scrollToCatalog() {
+    const el = document.getElementById('catalog');
+    if (!el) return;
+    const offset = parseInt(
+      getComputedStyle(document.documentElement).getPropertyValue('--header-h') || '56',
+      10
+    );
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset - 8, behavior: 'smooth' });
+  }
+
+  // ── Bilingual placeholder ─────────────────────────────────────
+  function syncHeroPlaceholder() {
+    if (!hero) return;
+    const lang  = document.documentElement.getAttribute('data-lang') ?? 'no';
+    const count = hero.getAttribute('data-count') ?? '';
+    hero.placeholder = lang === 'no'
+      ? `Søk i ${count} sider — f.eks. «interaktive kart»`
+      : `Search ${count} sites — e.g. "interactive maps"`;
+  }
+
+  syncHeroPlaceholder();
+  new MutationObserver(syncHeroPlaceholder).observe(
+    document.documentElement,
+    { attributes: true, attributeFilter: ['data-lang'] }
+  );
 </script>

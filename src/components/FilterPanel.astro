@@ -212,8 +212,9 @@ const { categories, counts, total } = Astro.props;
     const countEl    = document.getElementById('result-count');
     const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
 
-    let activeCategory = 'all';
-    let activeAccess   = 'all';
+    let activeCategory   = 'all';
+    let activeAccess     = 'all';
+    let activeCollection: string[] | null = null;
 
     function getLang() {
       return document.documentElement.getAttribute('data-lang') ?? 'no';
@@ -232,8 +233,11 @@ const { categories, counts, total } = Astro.props;
       let visible = 0;
 
       cards.forEach(card => {
-        const catMatch    = activeCategory === 'all' || card.dataset['category'] === activeCategory;
-        const accessMatch = activeAccess   === 'all' || getCardAccess(card) === activeAccess;
+        const cardCat = card.dataset['category'] ?? '';
+        const catMatch = activeCollection
+          ? activeCollection.includes(cardCat)
+          : (activeCategory === 'all' || cardCat === activeCategory);
+        const accessMatch = activeAccess === 'all' || getCardAccess(card) === activeAccess;
         const searchMatch = !term || [
           card.dataset['name']        ?? '',
           card.dataset['description'] ?? '',
@@ -257,11 +261,19 @@ const { categories, counts, total } = Astro.props;
 
     catBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        activeCategory = btn.dataset['cat'] ?? 'all';
+        activeCollection = null;
+        activeCategory   = btn.dataset['cat'] ?? 'all';
         catBtns.forEach(b => b.classList.toggle('fp-btn--active', b === btn));
         applyFilters();
       });
     });
+
+    document.addEventListener('collection-select', ((e: CustomEvent) => {
+      activeCollection = e.detail.cats as string[];
+      activeCategory   = 'all';
+      catBtns.forEach(b => b.classList.remove('fp-btn--active'));
+      applyFilters();
+    }) as EventListener);
 
     const accessColors: Record<string, [string, string]> = {
       free:  ['var(--badge-free-bg)',  'var(--badge-free-fg)'],
