@@ -560,6 +560,10 @@ const CHIPS = ['matematikk', 'naturfag', 'språk', 'koding', 'kart', 'biologi'];
   hero?.addEventListener('input',   () => header && syncSearch(hero,   header));
   header?.addEventListener('input', () => hero   && syncSearch(header, hero));
 
+  hero?.addEventListener('focus', () => {
+    header?.dispatchEvent(new Event('focus'));
+  });
+
   // ── Hero search button → scroll to catalog ───────────────────
   document.getElementById('hero-search-btn')?.addEventListener('click', scrollToCatalog);
 

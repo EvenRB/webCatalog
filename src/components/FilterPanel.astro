@@ -242,6 +242,7 @@ const { categories, counts, total } = Astro.props;
           card.dataset['name']        ?? '',
           card.dataset['description'] ?? '',
           card.dataset['tags']        ?? '',
+          card.dataset['category']    ?? '',
         ].some(s => s.toLowerCase().includes(term));
 
         const show = catMatch && accessMatch && searchMatch;
@@ -305,6 +306,15 @@ const { categories, counts, total } = Astro.props;
     });
 
     searchInput?.addEventListener('input', applyFilters);
+
+    searchInput?.addEventListener('focus', () => {
+      if (activeCategory !== 'all' || activeCollection !== null) {
+        activeCollection = null;
+        activeCategory   = 'all';
+        catBtns.forEach(b => b.classList.toggle('fp-btn--active', b.dataset['cat'] === 'all'));
+        applyFilters();
+      }
+    });
   }
 
   initFilterPanel();
