@@ -6,7 +6,7 @@ interface Props {
   siteCount?: number;
 }
 
-const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
+const { title = 'Faglenker', siteCount = 0 } = Astro.props;
 ---
 
 <!doctype html>
@@ -15,16 +15,16 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta name="description" content="En kuratert nettstedskatalog for skole og personlig bruk — søk, filtrer på kategori, og finn ressurser raskt." />
+    <meta name="description" content="Faglenker – en lenkekatalog for skole og studier. Søk, filtrer på kategori, og finn faglige ressurser raskt." />
 
     <meta property="og:type"        content="website" />
     <meta property="og:title"       content={title} />
-    <meta property="og:description" content="En kuratert nettstedskatalog for skole og personlig bruk." />
+    <meta property="og:description" content="Faglenker – en lenkekatalog for skole og studier." />
     <meta property="og:image"       content="/og-image.svg" />
 
     <meta name="twitter:card"        content="summary_large_image" />
     <meta name="twitter:title"       content={title} />
-    <meta name="twitter:description" content="En kuratert nettstedskatalog for skole og personlig bruk." />
+    <meta name="twitter:description" content="Faglenker – en lenkekatalog for skole og studier." />
     <meta name="twitter:image"       content="/og-image.svg" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -58,8 +58,9 @@ const { title = 'Web Catalog', siteCount = 0 } = Astro.props;
           class="w-7 h-7 rounded-md flex items-center justify-center text-[13px] font-bold shrink-0"
           style="background: var(--accent); color: var(--accent-fg);"
         >◈</span>
-        <span class="font-bold text-[15px] tracking-tight hidden sm:block" style="color: var(--fg);">
-          Web Catalog
+        <span class="hidden sm:flex flex-col leading-none">
+          <span class="font-bold text-[15px] tracking-tight" style="color: var(--fg);">Faglenker</span>
+          <span class="text-[10px] font-medium tracking-wide" style="color: var(--fg-muted);">en lenkekatalog for skole og studier</span>
         </span>
       </a>
 
