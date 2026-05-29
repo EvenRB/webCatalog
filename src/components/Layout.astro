@@ -27,7 +27,7 @@ const { title = 'Faglenker', siteCount = 0 } = Astro.props;
     <meta name="twitter:description" content="Faglenker – en lenkekatalog for skole og studier." />
     <meta name="twitter:image"       content="/og-image.svg" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/logo-icon.png" type="image/png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,10 +54,9 @@ const { title = 'Faglenker', siteCount = 0 } = Astro.props;
     >
       <!-- Logo -->
       <a href="/" class="flex items-center gap-2 shrink-0 no-underline">
-        <span
-          class="w-7 h-7 rounded-md flex items-center justify-center text-[13px] font-bold shrink-0"
-          style="background: var(--accent); color: var(--accent-fg);"
-        >◈</span>
+        <span class="w-7 h-7 rounded-md overflow-hidden shrink-0 flex items-center justify-center" style="background: #fff;">
+          <img src="/logo-icon.png" alt="Faglenker logo" width="28" height="28" style="object-fit: contain;" />
+        </span>
         <span class="hidden sm:flex flex-col leading-none">
           <span class="font-bold text-[15px] tracking-tight" style="color: var(--fg);">Faglenker</span>
           <span class="text-[10px] font-medium tracking-wide" style="color: var(--fg-muted);">en lenkekatalog for skole og studier</span>
