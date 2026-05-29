@@ -1,13 +1,14 @@
 ---
 name: "VisuAlgo"
-url: "https://visualgo.net/en"
+url: "https://visualgo.net/"
 domain: "visualgo.net"
-description: "Visualizes data structures and algorithms through animation to aid understanding of CS concepts."
-credit: "Steven Halim"
-category: "Utdanning"
-tags: ["algorithms","data-structures","coding","visualization"]
+description: "Animerte visualiseringer av komplekse sorterings- og søkealgoritmer for programmering og IT."
+credit: "Steven Halim / National University of Singapore"
+category: "Koding"
+tags: ["algoritmer", "koding", "animasjon", "programmering", "interaktiv"]
 education: true
 private: false
 loginRequired: false
+pricing: "free"
 previewMood: "code"
 ---
