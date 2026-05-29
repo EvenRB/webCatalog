@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#2563EB"/>
-  <!-- ◈ — outer diamond -->
-  <path d="M16 4 L27.5 16 L16 28 L4.5 16 Z"
-        fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
-  <!-- ◈ — inner square -->
-  <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="white"/>
+  <rect width="32" height="32" rx="6" fill="#1e3a8a"/>
+  <!-- Chain link bottom-left -->
+  <rect x="2" y="14" width="15" height="8" rx="4"
+        transform="rotate(-45 9.5 18)"
+        fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+  <!-- Chain link top-right -->
+  <rect x="15" y="10" width="15" height="8" rx="4"
+        transform="rotate(-45 22.5 14)"
+        fill="none" stroke="white" stroke-width="2.5"/>
+  <!-- Arrow teal -->
+  <path d="M7 26 L24 8" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M24 8 L19.5 9.5 M24 8 L22.5 13"
+        stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>

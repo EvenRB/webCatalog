@@ -27,7 +27,7 @@ const { title = 'Faglenker', siteCount = 0 } = Astro.props;
     <meta name="twitter:description" content="Faglenker – en lenkekatalog for skole og studier." />
     <meta name="twitter:image"       content="/og-image.svg" />
 
-    <link rel="icon" href="/logo-icon.png" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,8 +54,24 @@ const { title = 'Faglenker', siteCount = 0 } = Astro.props;
     >
       <!-- Logo -->
       <a href="/" class="flex items-center gap-2 shrink-0 no-underline">
-        <span class="w-7 h-7 rounded-md overflow-hidden shrink-0 flex items-center justify-center" style="background: #fff;">
-          <img src="/logo-icon.png" alt="Faglenker logo" width="28" height="28" style="object-fit: contain;" />
+        <span
+          class="w-8 h-8 rounded-md shrink-0 flex items-center justify-center"
+          style="background: #1e3a8a;"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Chain link bottom-left -->
+            <rect x="1" y="10" width="11" height="6" rx="3"
+                  transform="rotate(-45 6.5 13)"
+                  stroke="rgba(255,255,255,0.85)" stroke-width="2" fill="none"/>
+            <!-- Chain link top-right -->
+            <rect x="12" y="8" width="11" height="6" rx="3"
+                  transform="rotate(-45 17.5 11)"
+                  stroke="white" stroke-width="2" fill="none"/>
+            <!-- Arrow teal -->
+            <path d="M4 20 L19 5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19 5 L15.5 6.5 M19 5 L17.5 8.5"
+                  stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </span>
         <span class="hidden sm:flex flex-col leading-none">
           <span class="font-bold text-[15px] tracking-tight" style="color: var(--fg);">Faglenker</span>
