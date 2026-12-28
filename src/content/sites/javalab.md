@@ -2,12 +2,12 @@
 name: "Javalab"
 url: "https://javalab.org/en/"
 domain: "javalab.org"
-description: "Interactive science simulations covering physics, chemistry, and biology. Built for students."
+description: "Interaktive simuleringer i fysikk, kjemi og biologi, laget for elever."
+descriptionEn: "Interactive science simulations covering physics, chemistry, and biology. Built for students."
 credit: "Javalab"
-category: "Naturfag"
+area: naturfag
 tags: ["simulation", "coding", "interactive", "science"]
 education: true
 private: false
 loginRequired: false
-previewMood: "science"
 ---

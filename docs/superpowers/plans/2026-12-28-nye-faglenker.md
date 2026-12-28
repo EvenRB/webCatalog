@@ -34,10 +34,10 @@
 
 **Interfaces:** Produces `AREAS: {slug, nb, en}[]` and the fields `area: slug`, `descriptionEn`, `added?`, `spotlight?`, `pricing?`. A screenshot exists when `public/shots/<id>.webp` exists.
 
-- [ ] Write tests: 239 entries; every `area` is a known slug; every entry has both descriptions; no two entries share a URL; `spotlight` values are 1 to 6; every file in `public/shots` belongs to an entry.
-- [ ] Run `node --test tests/*.test.ts` and see it fail.
-- [ ] Remove the 63 entries on the clean-up list, add the 20 finds, replace `category` with `area`, translate descriptions.
-- [ ] Run the tests and the build. Commit.
+- [x] Write tests: 239 entries; every `area` is a known slug; every entry has both descriptions; no two entries share a URL; `spotlight` values are 1 to 6; every file in `public/shots` belongs to an entry.
+- [x] Run `node --test tests/*.test.ts` and see it fail.
+- [x] Remove the 63 entries on the clean-up list, add the 20 finds, replace `category` with `area`, translate descriptions.
+- [x] Run the tests and the build. Commit.
 
 ### Task 2: Search
 
@@ -45,8 +45,8 @@
 
 **Interfaces:** Produces `prepare(items)`, `search(items, query): Item[]`, `readState(params): State`, `writeState(state): string`, with `State = {q, area, open, fresh}`.
 
-- [ ] Write tests: "kunstig intelligens" equals "ki"; "ki" does not match "maskin"; "interaktive kart" gives more than 10; "brøk" gives at least 1; best match first; unknown area is ignored; `writeState(readState(x))` keeps `q`, `fag`, `fri`, `nye`.
-- [ ] See them fail, implement, see them pass. Commit.
+- [x] Write tests: "kunstig intelligens" equals "ki"; "ki" does not match "maskin"; "interaktive kart" gives more than 10; "brøk" gives at least 1; best match first; unknown area is ignored; `writeState(readState(x))` keeps `q`, `fag`, `fri`, `nye`.
+- [x] See them fail, implement, see them pass. Commit.
 
 ### Task 3: Page
 
@@ -54,14 +54,14 @@
 
 **Interfaces:** Consumes Tasks 1 and 2. Produces `card(item, lang, heading): string`.
 
-- [ ] Port the approved sketch. Keep logo, dark mode and NO/EN.
-- [ ] Write `tests/browser.mjs`: spotlight buttons, drag, pads by keyboard, area by address, back button, search, empty result, both languages, both modes, no JavaScript, no requests to other hosts, no overflow at 390 and 1280 px, contrast.
-- [ ] Run it, fix, commit.
+- [x] Port the approved sketch. Keep logo, dark mode and NO/EN.
+- [x] Write `tests/browser.mjs`: spotlight buttons, drag, pads by keyboard, area by address, back button, search, empty result, both languages, both modes, no JavaScript, no requests to other hosts, no overflow at 390 and 1280 px, contrast.
+- [x] Run it, fix, commit.
 
 ### Task 4: Documentation and preview
 
 **Files:** Modify `CLAUDE.md`, `CLAUDE-project.md`, `package.json` (`test` script).
 
-- [ ] Describe the new fields and how to add a find. Run all tests, `astro check` and the build. Open the pull request and create a Vercel preview.
+- [x] Describe the new fields and how to add a find. Run all tests, `astro check` and the build. Open the pull request and create a Vercel preview.
 
 Weekly search for finds and the weekly link check come in a separate pull request.

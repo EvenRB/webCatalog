@@ -1,0 +1,45 @@
+---
+import { MINIS, TONES } from '../lib/minis.ts';
+import { hasShot, type Site } from '../lib/sites.ts';
+
+interface Props {
+  sites: Site[];
+}
+
+const slides = Astro.props.sites.map((site, i) => ({
+  id: site.id,
+  ...site.data,
+  mini: MINIS[site.id],
+  tone: MINIS[site.id]?.tone ?? TONES[i % TONES.length]!,
+  shot: hasShot(site.id),
+}));
+---
+
+<section id="spotlight" class="spotlight on-brand" aria-label="Nye funn">
+  <div class="slides" id="slides">
+    {slides.map((s, i) => (
+      <article class:list={['slide', s.tone, { on: i === 0 }]} aria-label={s.name}>
+        {s.mini ? <Fragment set:html={s.mini.svg} /> : s.shot ? <img src={`/shots/${s.id}.webp`} alt="" width="560" height="350" draggable="false" /> : <span />}
+        <div>
+          <p><span class="text-no">Nytt funn</span><span class="text-en">New find</span></p>
+          <h2>{s.name}</h2>
+          <p><span class="text-no">{s.description}</span><span class="text-en">{s.descriptionEn}</span></p>
+          {s.mini?.hint && <p class="hint"><span class="text-no">{s.mini.hint.no}</span><span class="text-en">{s.mini.hint.en}</span></p>}
+          <a class="go" href={s.url} target="_blank" rel="noopener"><span class="text-no">Åpne</span><span class="text-en">Open</span>&nbsp;{s.name}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="steer">
+    <button id="prev" class="pill" type="button" aria-label="Forrige funn">←</button>
+    <div class="dots" id="dots">
+      {slides.map((s, i) => <button type="button" data-i={i} aria-label={s.name} aria-current={i === 0 ? 'true' : 'false'}><i /></button>)}
+    </div>
+    <button id="next" class="pill" type="button" aria-label="Neste funn">→</button>
+    <button id="calm" class="pill" type="button"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="i-stop" d="M2 1h3v12H2zM9 1h3v12H9z" /><path class="i-go" d="M3 1l10 6-10 6z" /></svg><b>Stopp bevegelse</b></button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/spotlight.ts';
+</script>

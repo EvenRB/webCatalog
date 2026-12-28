@@ -1,5 +1,7 @@
 # Portal — Claude Project Instructions
 
+> **28. desember 2026:** Nettsiden er bygd om. Struktur, felt og designregler står nå i `CLAUDE.md`. Der de to er uenige, gjelder `CLAUDE.md`.
+
 ## What this project is
 
 A curated resource portal for school and personal use. The owner collects URLs of

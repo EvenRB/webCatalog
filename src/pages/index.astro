@@ -1,111 +1,13 @@
 ---
+import Catalog from '../components/Catalog.astro';
 import Layout from '../components/Layout.astro';
-import FilterPanel from '../components/FilterPanel.astro';
-import FeaturedCategories from '../components/FeaturedCategories.astro';
-import SiteCard from '../components/SiteCard.astro';
-import { getAllSites, getCategories } from '../lib/sites';
+import Spotlight from '../components/Spotlight.astro';
+import { getAllSites, spotlightSites } from '../lib/sites.ts';
 
-const sites      = await getAllSites();
-const categories = getCategories(sites);
-
-const counts: Record<string, number> = {};
-for (const site of sites) {
-  counts[site.data.category] = (counts[site.data.category] ?? 0) + 1;
-}
+const sites = await getAllSites();
 ---
 
-<Layout title="Faglenker" siteCount={sites.length}>
-  <div class="layout-shell">
-    <FilterPanel categories={categories} counts={counts} total={sites.length} />
-
-    <div class="layout-main">
-      <FeaturedCategories />
-
-      <!-- Grid header -->
-      <div id="catalog" class="flex items-center justify-between px-6 pt-5 pb-3">
-        <span class="text-[13px] font-semibold uppercase tracking-[0.06em]" style="color: var(--fg-muted);">
-          <span class="text-no">Alle sider</span>
-          <span class="text-en">All Sites</span>
-        </span>
-        <div class="flex items-center gap-3">
-          <span
-            id="result-count"
-            class="text-[12px]"
-            style="color: var(--fg-muted); font-family: var(--font-mono);"
-          >
-            {sites.length} <span class="text-no">sider</span><span class="text-en">sites</span>
-          </span>
-          <button
-            id="sort-toggle"
-            class="text-[11px] font-medium cursor-pointer border rounded px-2 py-0.5"
-            style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
-            data-dir="asc"
-          >A→Z</button>
-        </div>
-      </div>
-
-      <!-- Card grid -->
-      <div class="px-6 pb-10">
-        <div
-          id="card-grid"
-          class="grid gap-px overflow-hidden"
-          style="background: var(--line); border: 1px solid var(--line); border-radius: var(--card-radius);"
-        >
-          {sites.map(site => (
-            <SiteCard site={site.data} />
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
+<Layout>
+  <Spotlight sites={spotlightSites(sites)} />
+  <Catalog sites={sites} />
 </Layout>
-
-<style>
-  .layout-shell {
-    display: flex;
-    min-height: calc(100vh - var(--header-h));
-    align-items: flex-start;
-  }
-
-  .layout-main {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* Grid columns based on available space next to sidebar */
-  #card-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  @media (max-width: 1200px) {
-    #card-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  /* Mobile: sidebar becomes top bar, full width grid */
-  @media (max-width: 768px) {
-    .layout-shell { flex-direction: column; }
-    #card-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 500px) {
-    #card-grid { grid-template-columns: 1fr; }
-  }
-</style>
-
-<script>
-  const sortBtn = document.getElementById('sort-toggle');
-  const grid    = document.getElementById('card-grid');
-
-  sortBtn?.addEventListener('click', () => {
-    if (!grid) return;
-    const dir = sortBtn.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
-    sortBtn.setAttribute('data-dir', dir);
-    sortBtn.textContent = dir === 'asc' ? 'A→Z' : 'Z→A';
-
-    const cards = [...grid.querySelectorAll<HTMLElement>('[data-name]')];
-    cards.sort((a, b) => {
-      const na = (a.dataset['name'] ?? '').toLowerCase();
-      const nb = (b.dataset['name'] ?? '').toLowerCase();
-      return dir === 'asc' ? na.localeCompare(nb) : nb.localeCompare(na);
-    });
-    cards.forEach(c => grid.appendChild(c));
-  });
-</script>

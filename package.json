@@ -6,17 +6,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
     "@tailwindcss/vite": "^4.3.0",
-    "animejs": "^3.2.2",
     "astro": "latest",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "@types/animejs": "^3.1.13",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   }
 }
