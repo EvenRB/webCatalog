@@ -1,0 +1,998 @@
+[
+ {
+  "id": "123apps",
+  "url": "https://123apps.com/"
+ },
+ {
+  "id": "3blue1brown-yt",
+  "url": "https://www.youtube.com/@3blue1brown"
+ },
+ {
+  "id": "3dsvg",
+  "url": "https://3dsvg.design/"
+ },
+ {
+  "id": "allsides",
+  "url": "https://www.allsides.com"
+ },
+ {
+  "id": "ancient-earth",
+  "url": "https://dinosaurpictures.org/ancient-earth"
+ },
+ {
+  "id": "animejs",
+  "url": "https://animejs.com/"
+ },
+ {
+  "id": "arcadium3d",
+  "url": "https://arcadium3d.com/"
+ },
+ {
+  "id": "arnis",
+  "url": "https://arnismc.com/"
+ },
+ {
+  "id": "artskart",
+  "url": "https://artskart.artsdatabanken.no/"
+ },
+ {
+  "id": "atlas-economic-complexity",
+  "url": "https://atlas.cid.harvard.edu/"
+ },
+ {
+  "id": "bad-news-game",
+  "url": "https://www.getbadnews.com/"
+ },
+ {
+  "id": "banzai",
+  "url": "https://banzai.org/"
+ },
+ {
+  "id": "bbc-history",
+  "url": "https://www.bbc.co.uk/history"
+ },
+ {
+  "id": "beadifier",
+  "url": "https://beadifier.eremes.xyz/"
+ },
+ {
+  "id": "bezier-game",
+  "url": "https://bezier.method.ac/"
+ },
+ {
+  "id": "biodigital",
+  "url": "https://www.biodigital.com/"
+ },
+ {
+  "id": "biointeractive",
+  "url": "https://www.biointeractive.org/"
+ },
+ {
+  "id": "biorender",
+  "url": "https://www.biorender.com/"
+ },
+ {
+  "id": "blob-opera",
+  "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360IG1rQ"
+ },
+ {
+  "id": "buildcores",
+  "url": "https://www.buildcores.com/"
+ },
+ {
+  "id": "buildit-minecraft",
+  "url": "https://builditapp.com/"
+ },
+ {
+  "id": "cadmapper",
+  "url": "https://cadmapper.com/#metro"
+ },
+ {
+  "id": "canon-creative-park",
+  "url": "https://creativepark.canon/en/index.html"
+ },
+ {
+  "id": "carcarekiosk",
+  "url": "https://www.carcarekiosk.com/"
+ },
+ {
+  "id": "cargo-bridge",
+  "url": "https://cargo-bridge.org/"
+ },
+ {
+  "id": "cell-size-scale",
+  "url": "https://learn.genetics.utah.edu/content/cells/scale/"
+ },
+ {
+  "id": "cellsalive",
+  "url": "https://www.cellsalive.com"
+ },
+ {
+  "id": "chemequations",
+  "url": "https://chemequations.com/en/"
+ },
+ {
+  "id": "chemix",
+  "url": "https://chemix.org/"
+ },
+ {
+  "id": "chrome-music-lab",
+  "url": "https://musiclab.chromeexperiments.com/"
+ },
+ {
+  "id": "chromoscope",
+  "url": "http://www.chromoscope.net/"
+ },
+ {
+  "id": "circuit-diagram",
+  "url": "https://www.circuit-diagram.org/"
+ },
+ {
+  "id": "city-roads",
+  "url": "https://anvaka.github.io/city-roads/"
+ },
+ {
+  "id": "ck12",
+  "url": "https://www.ck12.org/student"
+ },
+ {
+  "id": "coddy",
+  "url": "https://coddy.tech/journeys/default"
+ },
+ {
+  "id": "code-org",
+  "url": "https://code.org/learn"
+ },
+ {
+  "id": "color-method",
+  "url": "https://color.method.ac/"
+ },
+ {
+  "id": "crashcourse-yt",
+  "url": "https://www.youtube.com/@crashcourse"
+ },
+ {
+  "id": "cryptool-online",
+  "url": "https://www.cryptool.org/en/cto/"
+ },
+ {
+  "id": "css-diner",
+  "url": "https://flukeout.github.io/"
+ },
+ {
+  "id": "cyberchef",
+  "url": "https://gchq.github.io/CyberChef/"
+ },
+ {
+  "id": "cymath",
+  "url": "https://www.cymath.com/"
+ },
+ {
+  "id": "david-li-fluid",
+  "url": "https://david.li/fluid/"
+ },
+ {
+  "id": "depth-of-field",
+  "url": "https://jherr.github.io/depth-of-field/"
+ },
+ {
+  "id": "desmos-3d",
+  "url": "https://www.desmos.com/3d"
+ },
+ {
+  "id": "desmos-calculator",
+  "url": "https://www.desmos.com/calculator"
+ },
+ {
+  "id": "desmos-geometry",
+  "url": "https://www.desmos.com/geometry"
+ },
+ {
+  "id": "digitalarkivet",
+  "url": "https://www.digitalarkivet.no/"
+ },
+ {
+  "id": "digitaltmuseum",
+  "url": "https://digitaltmuseum.no/"
+ },
+ {
+  "id": "dimensions",
+  "url": "https://www.dimensions.com/"
+ },
+ {
+  "id": "dollar-street",
+  "url": "https://www.gapminder.org/dollar-street"
+ },
+ {
+  "id": "duolingo",
+  "url": "https://www.duolingo.com"
+ },
+ {
+  "id": "earth-nullschool",
+  "url": "https://earth.nullschool.net/"
+ },
+ {
+  "id": "electricity-maps",
+  "url": "https://app.electricitymaps.com/"
+ },
+ {
+  "id": "electude",
+  "url": "https://simulator.electude.com/simulator"
+ },
+ {
+  "id": "elements-wlonk",
+  "url": "https://elements.wlonk.com/"
+ },
+ {
+  "id": "en-roads",
+  "url": "https://www.climateinteractive.org/en-roads/"
+ },
+ {
+  "id": "evolution-of-trust",
+  "url": "https://ncase.me/trust/"
+ },
+ {
+  "id": "explorelearning-gizmos",
+  "url": "https://www.explorelearning.com/"
+ },
+ {
+  "id": "f4map",
+  "url": "https://demo.f4map.com/#camera.theta=0.9"
+ },
+ {
+  "id": "faktisk",
+  "url": "https://www.faktisk.no"
+ },
+ {
+  "id": "falstad-physics",
+  "url": "https://www.falstad.com/mathphysics.html"
+ },
+ {
+  "id": "fange",
+  "url": "https://www.fange.no/"
+ },
+ {
+  "id": "felleskatalogen",
+  "url": "https://www.felleskatalogen.no/medisin/"
+ },
+ {
+  "id": "flexbox-froggy",
+  "url": "https://flexboxfroggy.com/"
+ },
+ {
+  "id": "floorplanner",
+  "url": "https://floorplanner.com/"
+ },
+ {
+  "id": "fn-sambandet",
+  "url": "https://www.fn.no/"
+ },
+ {
+  "id": "forskning",
+  "url": "https://forskning.no"
+ },
+ {
+  "id": "freecodecamp",
+  "url": "https://www.freecodecamp.org"
+ },
+ {
+  "id": "freerice",
+  "url": "https://freerice.com/"
+ },
+ {
+  "id": "freesewing",
+  "url": "https://freesewing.eu/"
+ },
+ {
+  "id": "funes",
+  "url": "https://funes.world/"
+ },
+ {
+  "id": "gapminder",
+  "url": "https://www.gapminder.org/tools"
+ },
+ {
+  "id": "geacron",
+  "url": "https://geacron.com/"
+ },
+ {
+  "id": "geogebra-3d",
+  "url": "https://www.geogebra.org/3d"
+ },
+ {
+  "id": "geogebra-cas",
+  "url": "https://www.geogebra.org/cas"
+ },
+ {
+  "id": "geogebra-geometry",
+  "url": "https://www.geogebra.org/geometry"
+ },
+ {
+  "id": "geogebra-graphing",
+  "url": "https://www.geogebra.org/graphing"
+ },
+ {
+  "id": "git-immersion",
+  "url": "https://gitimmersion.com/"
+ },
+ {
+  "id": "google-arts-culture",
+  "url": "https://artsandculture.google.com/"
+ },
+ {
+  "id": "google-earth",
+  "url": "https://earth.google.com/web"
+ },
+ {
+  "id": "grabcraft",
+  "url": "https://www.grabcraft.com/"
+ },
+ {
+  "id": "gutenberg",
+  "url": "https://www.gutenberg.org"
+ },
+ {
+  "id": "heroforge",
+  "url": "https://www.heroforge.com/"
+ },
+ {
+  "id": "homebyme",
+  "url": "https://home.by.me/en/"
+ },
+ {
+  "id": "hookpad",
+  "url": "https://www.hooktheory.com/hookpad"
+ },
+ {
+  "id": "hooktheory",
+  "url": "https://www.hooktheory.com/"
+ },
+ {
+  "id": "hyperphysics",
+  "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/hframe.html"
+ },
+ {
+  "id": "icivics",
+  "url": "https://www.icivics.org/"
+ },
+ {
+  "id": "ifixit",
+  "url": "https://www.ifixit.com/"
+ },
+ {
+  "id": "ikea-planner",
+  "url": "https://www.ikea.com/no/no/planners/"
+ },
+ {
+  "id": "inkarnate",
+  "url": "https://inkarnate.com/"
+ },
+ {
+  "id": "javalab",
+  "url": "https://javalab.org/en/"
+ },
+ {
+  "id": "json-crack",
+  "url": "https://jsoncrack.com/"
+ },
+ {
+  "id": "kartiskolen",
+  "url": "https://kart.kartiskolen.no/"
+ },
+ {
+  "id": "kartverket-historiske",
+  "url": "https://www.kartverket.no/om-kartverket/historie/historiske-kart"
+ },
+ {
+  "id": "kern-type",
+  "url": "http://type.method.ac/"
+ },
+ {
+  "id": "khanacademy",
+  "url": "https://www.khanacademy.org"
+ },
+ {
+  "id": "kiddoworksheets",
+  "url": "https://www.kiddoworksheets.com/"
+ },
+ {
+  "id": "kilden-nibio",
+  "url": "https://kilden.nibio.no/"
+ },
+ {
+  "id": "kurzgesagt-yt",
+  "url": "https://www.youtube.com/@kurzgesagt"
+ },
+ {
+  "id": "languageguide",
+  "url": "https://www.languageguide.org/"
+ },
+ {
+  "id": "learn-anything",
+  "url": "https://learn-anything.xyz/"
+ },
+ {
+  "id": "learn-genetics",
+  "url": "https://learn.genetics.utah.edu"
+ },
+ {
+  "id": "lingohut",
+  "url": "https://www.lingohut.com/en"
+ },
+ {
+  "id": "lizard-point",
+  "url": "https://lizardpoint.com/"
+ },
+ {
+  "id": "lokalhistoriewiki",
+  "url": "https://lokalhistoriewiki.no/"
+ },
+ {
+  "id": "lovdata",
+  "url": "https://lovdata.no/"
+ },
+ {
+  "id": "makemydrivefun",
+  "url": "https://makemydrivefun.com/"
+ },
+ {
+  "id": "maket",
+  "url": "https://app.maket.ai/register"
+ },
+ {
+  "id": "manualslib",
+  "url": "https://www.manualslib.com/"
+ },
+ {
+  "id": "mapchart",
+  "url": "https://www.mapchart.net/"
+ },
+ {
+  "id": "mapgenie",
+  "url": "https://mapgenie.io/"
+ },
+ {
+  "id": "mapit",
+  "url": "https://mapitapp.cc/"
+ },
+ {
+  "id": "mapping-history",
+  "url": "https://mappinghistory.uoregon.edu/"
+ },
+ {
+  "id": "mathigon",
+  "url": "https://mathigon.org/"
+ },
+ {
+  "id": "medietilsynet-skole",
+  "url": "https://www.medietilsynet.no/skole"
+ },
+ {
+  "id": "memrise",
+  "url": "https://www.memrise.com"
+ },
+ {
+  "id": "mindluster",
+  "url": "https://www.mindluster.com/"
+ },
+ {
+  "id": "mit-ocw",
+  "url": "https://ocw.mit.edu"
+ },
+ {
+  "id": "molview",
+  "url": "https://molview.org/"
+ },
+ {
+  "id": "motionbgs",
+  "url": "https://motionbgs.com/"
+ },
+ {
+  "id": "musclewiki",
+  "url": "https://musclewiki.com/"
+ },
+ {
+  "id": "muted-io",
+  "url": "https://muted.io/"
+ },
+ {
+  "id": "nasa-eyes",
+  "url": "https://eyes.nasa.gov/"
+ },
+ {
+  "id": "nasjonalbiblioteket",
+  "url": "https://www.nb.no/"
+ },
+ {
+  "id": "nasjonalmuseet-samling",
+  "url": "https://samling.nasjonalmuseet.no/"
+ },
+ {
+  "id": "natgeo-education",
+  "url": "https://www.nationalgeographic.com/education"
+ },
+ {
+  "id": "native-land",
+  "url": "https://native-land.ca/"
+ },
+ {
+  "id": "ndla-yt",
+  "url": "https://www.youtube.com/@NDLAno"
+ },
+ {
+  "id": "ndla",
+  "url": "https://ndla.no"
+ },
+ {
+  "id": "nikon-small-world",
+  "url": "https://www.nikonsmallworld.com/"
+ },
+ {
+  "id": "nkl",
+  "url": "https://nkl.snl.no/"
+ },
+ {
+  "id": "nobook",
+  "url": "https://chemistry-en.nobook.com/console/templates/resource"
+ },
+ {
+  "id": "norgeibilder",
+  "url": "https://www.norgeibilder.no/"
+ },
+ {
+  "id": "norgeshistorie",
+  "url": "https://www.norgeshistorie.no/"
+ },
+ {
+  "id": "norgeskart",
+  "url": "https://www.norgeskart.no/"
+ },
+ {
+  "id": "norskpetroleum",
+  "url": "https://www.norskpetroleum.no/interaktivt-kart/"
+ },
+ {
+  "id": "nrk-skole",
+  "url": "https://nrk.no/skole"
+ },
+ {
+  "id": "nve-atlas",
+  "url": "https://atlas.nve.no/"
+ },
+ {
+  "id": "old-maps-online",
+  "url": "https://www.oldmapsonline.org/"
+ },
+ {
+  "id": "openalternative",
+  "url": "https://openalternative.co/?sort=pageviews.desc"
+ },
+ {
+  "id": "opengridworks",
+  "url": "https://opengridworks.com/power-plants"
+ },
+ {
+  "id": "openstax",
+  "url": "https://openstax.org"
+ },
+ {
+  "id": "orbit-simulator",
+  "url": "https://www.orbitsimulator.com/"
+ },
+ {
+  "id": "ordbokene",
+  "url": "https://ordbokene.no/"
+ },
+ {
+  "id": "oslobilder",
+  "url": "https://oslobilder.no/"
+ },
+ {
+  "id": "ourworldindata",
+  "url": "https://ourworldindata.org"
+ },
+ {
+  "id": "overpass-turbo",
+  "url": "https://overpass-turbo.eu/"
+ },
+ {
+  "id": "overthewire",
+  "url": "https://overthewire.org/wargames/"
+ },
+ {
+  "id": "overtype",
+  "url": "https://uniqcode.com/typewriter/"
+ },
+ {
+  "id": "pacdora",
+  "url": "https://www.pacdora.com/"
+ },
+ {
+  "id": "papermau",
+  "url": "https://papermau.blogspot.com/"
+ },
+ {
+  "id": "paperme",
+  "url": "https://paperme.pixzens.com/en"
+ },
+ {
+  "id": "particle-adventure",
+  "url": "https://particleadventure.org/"
+ },
+ {
+  "id": "partiguiden",
+  "url": "https://www.partiguiden.no/"
+ },
+ {
+  "id": "patatap",
+  "url": "https://www.patatap.com/"
+ },
+ {
+  "id": "patrick-heintzmann-lab",
+  "url": "https://lab.patrickheintzmann.com/"
+ },
+ {
+  "id": "phet-biologi",
+  "url": "https://phet.colorado.edu/nb/simulations/category/biology"
+ },
+ {
+  "id": "phet-fysikk",
+  "url": "https://phet.colorado.edu/nb/simulations/category/physics"
+ },
+ {
+  "id": "phet-geofag",
+  "url": "https://phet.colorado.edu/nb/simulations/category/earth-science"
+ },
+ {
+  "id": "phet-kjemi",
+  "url": "https://phet.colorado.edu/nb/simulations/category/chemistry"
+ },
+ {
+  "id": "phet-matte",
+  "url": "https://phet.colorado.edu/nb/simulations/category/math"
+ },
+ {
+  "id": "phet",
+  "url": "https://phet.colorado.edu/"
+ },
+ {
+  "id": "philosophy-experiments",
+  "url": "https://www.philosophyexperiments.com/"
+ },
+ {
+  "id": "photogradient",
+  "url": "https://photogradient.com/"
+ },
+ {
+  "id": "physicsclassroom",
+  "url": "https://www.physicsclassroom.com/Physics-Interactives"
+ },
+ {
+  "id": "pixel-solar-system",
+  "url": "https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html"
+ },
+ {
+  "id": "planner5d",
+  "url": "https://planner5d.com/"
+ },
+ {
+  "id": "poem-portraits",
+  "url": "https://artsexperiments.withgoogle.com/poemportraits"
+ },
+ {
+  "id": "polyhedra-viewer",
+  "url": "https://polyhedra.tessera.li/"
+ },
+ {
+  "id": "ptable",
+  "url": "https://ptable.com"
+ },
+ {
+  "id": "quick-draw",
+  "url": "https://quickdraw.withgoogle.com/"
+ },
+ {
+  "id": "ravelry",
+  "url": "https://www.ravelry.com/account/login"
+ },
+ {
+  "id": "rayonmaps",
+  "url": "https://maps.rayon.design/"
+ },
+ {
+  "id": "regexone",
+  "url": "https://regexone.com/"
+ },
+ {
+  "id": "scale-of-universe",
+  "url": "https://htwins.net/scale2/"
+ },
+ {
+  "id": "scratch",
+  "url": "https://scratch.mit.edu/projects/editor"
+ },
+ {
+  "id": "senorge",
+  "url": "https://www.senorge.no/"
+ },
+ {
+  "id": "shady-sam",
+  "url": "https://shadysam.com/"
+ },
+ {
+  "id": "silk-interactive",
+  "url": "http://weavesilk.com/"
+ },
+ {
+  "id": "silva-rhetoricae",
+  "url": "http://rhetoric.byu.edu/"
+ },
+ {
+  "id": "skill-lync",
+  "url": "https://resources.skill-lync.com/?tab=roadmaps"
+ },
+ {
+  "id": "skolekassa",
+  "url": "https://skolekassa.no"
+ },
+ {
+  "id": "smart-servier",
+  "url": "https://smart.servier.com/"
+ },
+ {
+  "id": "snl",
+  "url": "https://snl.no"
+ },
+ {
+  "id": "snopes",
+  "url": "https://www.snopes.com"
+ },
+ {
+  "id": "spent",
+  "url": "https://playspent.org/"
+ },
+ {
+  "id": "sqlbolt",
+  "url": "https://sqlbolt.com/"
+ },
+ {
+  "id": "ssb-kommunefakta",
+  "url": "https://www.ssb.no/kommunefakta/"
+ },
+ {
+  "id": "stadnamn",
+  "url": "https://www.kartverket.no/til-lands/stadnamn/"
+ },
+ {
+  "id": "stanford-philosophy",
+  "url": "https://plato.stanford.edu/"
+ },
+ {
+  "id": "stella-nova",
+  "url": "https://davesgames.io/stella-nova/#home"
+ },
+ {
+  "id": "stellarium-web",
+  "url": "https://stellarium-web.org"
+ },
+ {
+  "id": "stortinget-3d",
+  "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Visuelt/"
+ },
+ {
+  "id": "stortinget",
+  "url": "https://www.stortinget.no/"
+ },
+ {
+  "id": "svalbardkartet",
+  "url": "https://svalbardkartet.npolar.no/"
+ },
+ {
+  "id": "swishy",
+  "url": "https://www.swishy.ai/"
+ },
+ {
+  "id": "ted-ed",
+  "url": "https://ed.ted.com"
+ },
+ {
+  "id": "ted-talks",
+  "url": "https://www.ted.com/talks"
+ },
+ {
+  "id": "teded-yt",
+  "url": "https://www.youtube.com/@TEDEd"
+ },
+ {
+  "id": "terraink",
+  "url": "https://terraink.app/"
+ },
+ {
+  "id": "theirtube",
+  "url": "https://www.theirtube.us/"
+ },
+ {
+  "id": "thephysicsaviary",
+  "url": "https://www.thephysicsaviary.com/Physics/Programs/Labs"
+ },
+ {
+  "id": "tiled-art",
+  "url": "https://tiled.art/en/home/?id=dinosaurs12"
+ },
+ {
+  "id": "tinkercad",
+  "url": "https://www.tinkercad.com/"
+ },
+ {
+  "id": "tinkered-arduino",
+  "url": "https://www.tinkered.ai/simulate"
+ },
+ {
+  "id": "tinkered-withdiode",
+  "url": "https://www.tinkered.ai/withdiode"
+ },
+ {
+  "id": "topoexport",
+  "url": "https://app.topoexport.com/"
+ },
+ {
+  "id": "toymaker",
+  "url": "https://thetoymaker.com/"
+ },
+ {
+  "id": "true-size",
+  "url": "https://www.thetruesize.com/"
+ },
+ {
+  "id": "uiverse",
+  "url": "https://uiverse.io/"
+ },
+ {
+  "id": "usgs-earthquake",
+  "url": "https://earthquake.usgs.gov/earthquakes/map/"
+ },
+ {
+  "id": "ut-no",
+  "url": "https://www.ut.no/"
+ },
+ {
+  "id": "valgresultat",
+  "url": "https://valgresultat.no/"
+ },
+ {
+  "id": "veritasium-yt",
+  "url": "https://www.youtube.com/@veritasium"
+ },
+ {
+  "id": "visualgo",
+  "url": "https://visualgo.net/"
+ },
+ {
+  "id": "viten",
+  "url": "https://www.viten.no"
+ },
+ {
+  "id": "vvd",
+  "url": "https://vvd.world/"
+ },
+ {
+  "id": "w3schools",
+  "url": "https://www.w3schools.com"
+ },
+ {
+  "id": "watabou",
+  "url": "https://watabou.itch.io/"
+ },
+ {
+  "id": "wikihow",
+  "url": "https://www.wikihow.com/Main-Page"
+ },
+ {
+  "id": "wolframalpha",
+  "url": "https://www.wolframalpha.com"
+ },
+ {
+  "id": "workout-cool",
+  "url": "https://workout.cool/en"
+ },
+ {
+  "id": "worldmonitor",
+  "url": "https://github.com/koala73/worldmonitor"
+ },
+ {
+  "id": "worldometers",
+  "url": "https://www.worldometers.info"
+ },
+ {
+  "id": "yr",
+  "url": "https://www.yr.no/"
+ },
+ {
+  "id": "zoo-cad",
+  "url": "https://zoo.dev/"
+ },
+ {
+  "id": "zperiod",
+  "url": "https://zperiod.app/?lang=no"
+ },
+ {
+  "id": "ny-anatomy-studio",
+  "url": "https://anatomystudio.org/"
+ },
+ {
+  "id": "ny-solar-wanderer",
+  "url": "https://sw.icodestar.net"
+ },
+ {
+  "id": "ny-gravity",
+  "url": "https://qunabu.github.io/Gravity/"
+ },
+ {
+  "id": "ny-spaceatlas",
+  "url": "https://spaceatlas.vercel.app/"
+ },
+ {
+  "id": "ny-all-science-sims",
+  "url": "https://all-science-sims.vercel.app/"
+ },
+ {
+  "id": "ny-virtulab",
+  "url": "https://virtulabsim.vercel.app/"
+ },
+ {
+  "id": "ny-physics-notebook",
+  "url": "https://physics-notebook.casberry.in"
+ },
+ {
+  "id": "ny-what-makes-it-tick",
+  "url": "https://whatmakesittick.github.io/"
+ },
+ {
+  "id": "ny-pc-anatomy",
+  "url": "https://pc-anatomy.com/"
+ },
+ {
+  "id": "ny-betterspice",
+  "url": "https://bspicesim.com"
+ },
+ {
+  "id": "ny-leibniz-regnemaskin",
+  "url": "https://wixette.github.io/leibniz-stepped-reckoner/"
+ },
+ {
+  "id": "ny-foundations-of-ai",
+  "url": "https://aporiafox.github.io/AI-Xue/"
+ },
+ {
+  "id": "ny-neural-atlas",
+  "url": "https://iimrfreemanii.github.io/neural-atlas/"
+ },
+ {
+  "id": "ny-alg0-dev",
+  "url": "https://alg0.dev"
+ },
+ {
+  "id": "ny-radioguessr",
+  "url": "https://radioguessr.space"
+ },
+ {
+  "id": "ny-datesback",
+  "url": "https://datesback.com/map/"
+ },
+ {
+  "id": "ny-composeyogi",
+  "url": "https://composeyogi.com"
+ },
+ {
+  "id": "ny-music-genius",
+  "url": "https://musicgenius.app/"
+ },
+ {
+  "id": "ny-baipix",
+  "url": "https://baipix.app"
+ },
+ {
+  "id": "ny-magna-urbis",
+  "url": "https://magna-urbis.org/"
+ }
+]
