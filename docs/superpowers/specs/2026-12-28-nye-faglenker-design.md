@@ -45,7 +45,7 @@ Faglenker er en katalog med 297 lenker som ikke er endret siden 29. mai 2026. De
 
 - 68 lenker ut, 5 som Even avgjør, 34 norske beholdes. Se `ryddeliste.md` i prosjektets filer. De fem usikre blir stående til Even sier noe annet.
 - Lenker som bare er til privat bruk ut først.
-- Seks lenker til er borte eller aldri blitt ferdige, og fjernes: Cargo Bridge, Cells Alive, Partiguiden, TheirTube, NDLA på YouTube og Fange.no. Ti lenker får ny adresse.
+- Seks lenker til er borte eller aldri blitt ferdige, og fjernes: Cargo Bridge, Cells Alive, Partiguiden, TheirTube, NDLA på YouTube og Fange.no. Fire til åpnet seg ikke trygt og fjernes også: HyperPhysics, Orbit Simulator, Lokalhistoriewiki og Kart i skolen. Ti lenker får ny adresse.
 - Beskrivelser på engelsk oversettes til norsk (rundt 80).
 - 142 lenker mangler pris og vises i dag som gratis. Prisene kontrolleres, og bare unntakene merkes.
 
