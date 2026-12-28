@@ -21,6 +21,7 @@ Faglenker er en katalog med 297 lenker som ikke er endret siden 29. mai 2026. De
 - Norske offentlige lenker som bare er støy skal ut.
 - Nytt innhold er nye vibekodede prosjekter fra folk på nettet, innenfor områdene siden har.
 - Nye funn ligger øverst på forsiden.
+- Den endelige utgaven ligger alltid på faglenker.vercel.app. Hver utgivelse kontrolleres der før den meldes ferdig.
 - Forsiden skal være levende og interaktiv, med spotlight på nye funn og mulighet til å sveipe gjennom en showcase.
 
 ## Vurderte forsider
