@@ -1,6 +1,6 @@
 ---
 name: "PhET – Matematikk"
-url: "https://phet.colorado.edu/nb/simulations/category/math"
+url: "https://phet.colorado.edu/nb/simulations/filter?subjects=math-and-statistics"
 domain: "phet.colorado.edu"
 description: "Interaktive mattesimulatorer på norsk bokmål – aritmetikk, brøk, algebra og geometri, gratis og uten konto."
 credit: "University of Colorado Boulder"
