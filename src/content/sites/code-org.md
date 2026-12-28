@@ -1,6 +1,6 @@
 ---
 name: "Code.org"
-url: "https://code.org/learn"
+url: "https://code.org/"
 domain: "code.org"
 description: "Introduksjon til programmering med interaktive kurs og aktiviteter for alle aldre, ingen konto nødvendig."
 credit: "Code.org (non-profit)"

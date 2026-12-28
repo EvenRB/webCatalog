@@ -1,6 +1,6 @@
 ---
 name: "PhET – Geofag"
-url: "https://phet.colorado.edu/nb/simulations/category/earth-science"
+url: "https://phet.colorado.edu/nb/simulations/filter?subjects=earth-and-space"
 domain: "phet.colorado.edu"
 description: "Interaktive geofagsimulatorer på norsk bokmål – platetektonikk, atmosfære og mer, gratis og uten konto."
 credit: "University of Colorado Boulder"

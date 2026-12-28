@@ -1,8 +1,8 @@
 ---
 name: "Stortinget – Virtuell omvisning"
-url: "https://www.stortinget.no/no/Stortinget-og-demokratiet/Visuelt/"
+url: "https://stortinget.no/no/Stortinget-og-demokratiet/oversikt-over-omvisninger/besok-og-formidlingstilbud-for-publikum/digital-omvisning/"
 domain: "stortinget.no"
-description: "Interaktiv, virtuell omvisning på innsiden av Stortingets historiske bygning og hemisykler."
+description: "Digital omvisning på video i Stortingets historiske bygning, med to guider."
 credit: "Stortinget"
 category: "Samfunnsfag"
 tags: ["stortinget", "demokrati", "virtuelt", "norsk", "norge"]
