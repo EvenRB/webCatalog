@@ -2,12 +2,12 @@
 name: "TopoExport"
 url: "https://app.topoexport.com/"
 domain: "app.topoexport.com"
-description: "Export topographic map data for any region as 3D files for use in design and modeling software."
+description: "Eksporter terrengkart som 3D-filer til design og modellering."
+descriptionEn: "Export topographic map data for any region as 3D files for use in design and modeling software."
 credit: "TopoExport"
-category: "Kart"
-tags: ["topography","3d","export","terrain"]
+area: kart
+tags: ["topography", "3d", "export", "terrain"]
 education: false
 private: false
 loginRequired: false
-previewMood: "map"
 ---

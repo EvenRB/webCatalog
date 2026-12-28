@@ -1,0 +1,45 @@
+---
+import { toItems, type Site } from '../lib/sites.ts';
+
+interface Props {
+  sites: Site[];
+}
+
+const items = toItems(Astro.props.sites);
+const data = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+
+<main class="wrap catalog" id="katalog">
+  <h2 id="title" tabindex="-1">Utforsk fagene</h2>
+  <div id="ui" hidden>
+    <div class="areas" id="areas"></div>
+    <div class="tools">
+      <div>
+        <label><input type="checkbox" id="open" /><span class="text-no">Uten innlogging</span><span class="text-en">No login</span></label>
+        <label><input type="checkbox" id="fresh" /><span class="text-no">Bare nye</span><span class="text-en">New only</span></label>
+      </div>
+      <div class="count">
+        <span id="count" aria-live="polite"></span>
+        <button id="surprise" class="pill action" type="button"><b class="text-no">Overrask meg</b><b class="text-en">Surprise me</b></button>
+      </div>
+    </div>
+  </div>
+  <div id="pick" class="surprise" aria-live="polite" hidden></div>
+  <div id="shelves"></div>
+  <div id="list" class="list" hidden></div>
+  <div id="empty" class="empty" hidden>
+    <p><span class="text-no">Ingen treff. Prøv et annet ord, eller se alt.</span><span class="text-en">No hits. Try another word, or see everything.</span></p>
+    <button id="reset" class="pill" type="button"><b class="text-no">Vis alle lenker</b><b class="text-en">Show all links</b></button>
+  </div>
+  <button id="more" class="pill" type="button" hidden><b class="text-no">Vis flere</b><b class="text-en">Show more</b></button>
+  <noscript>
+    <ul class="all-links">
+      {items.map((i) => <li><a href={i.url}>{i.name}</a></li>)}
+    </ul>
+  </noscript>
+</main>
+
+<script is:inline type="application/json" id="data" set:html={data} />
+<script>
+  import '../scripts/catalog.ts';
+</script>

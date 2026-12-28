@@ -2,12 +2,12 @@
 name: "Hero Forge"
 url: "https://www.heroforge.com/"
 domain: "heroforge.com"
-description: "Design and 3D-print fully custom miniature figurines for tabletop RPGs and gaming."
+description: "Design egne miniatyrfigurer til rollespill og bestill dem 3D-printet."
+descriptionEn: "Design and 3D-print fully custom miniature figurines for tabletop RPGs and gaming."
 credit: "Hero Forge"
-category: "Spill"
-tags: ["3d","miniatures","tabletop","rpg"]
+area: spill
+tags: ["3d", "miniatures", "tabletop", "rpg"]
 education: false
 private: false
 loginRequired: false
-previewMood: "3d"
 ---

@@ -2,12 +2,12 @@
 name: "MuscleWiki"
 url: "https://musclewiki.com/"
 domain: "musclewiki.com"
-description: "Interactive muscle map and exercise library for finding targeted workouts by body part."
+description: "Trykk på en muskel og finn øvelser som trener den."
+descriptionEn: "Interactive muscle map and exercise library for finding targeted workouts by body part."
 credit: "MuscleWiki"
-category: "Helse"
-tags: ["fitness","exercise","anatomy","interactive"]
+area: kropp
+tags: ["fitness", "exercise", "anatomy", "interactive"]
 education: false
 private: false
 loginRequired: false
-previewMood: "medical"
 ---

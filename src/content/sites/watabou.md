@@ -2,12 +2,12 @@
 name: "watabou"
 url: "https://watabou.itch.io/"
 domain: "watabou.itch.io"
-description: "Collection of procedural map generators for cities, dungeons, and fantasy worlds for tabletop gaming."
+description: "Samling av generatorer som lager kart over byer, huler og fantasiverdener."
+descriptionEn: "Collection of procedural map generators for cities, dungeons, and fantasy worlds for tabletop gaming."
 credit: "watabou"
-category: "Spill"
-tags: ["map","generator","tabletop","procedural"]
+area: spill
+tags: ["map", "generator", "tabletop", "procedural"]
 education: false
 private: false
 loginRequired: false
-previewMood: "map"
 ---

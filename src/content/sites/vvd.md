@@ -1,13 +1,13 @@
 ---
-name: "vvd - Modern Storytelling Toolkit"
+name: "vvd"
 url: "https://vvd.world/"
 domain: "vvd.world"
-description: "A modern storytelling toolkit for creating interactive and visual narratives and experiences."
+description: "Bygg egne fantasiverdener med kart, wiki og historier."
+descriptionEn: "Build your own fantasy worlds with maps, wikis and stories."
 credit: "vvd"
-category: "Skriving"
-tags: ["storytelling","interactive","narrative","design"]
+area: spill
+tags: ["storytelling", "interactive", "narrative", "design"]
 education: false
 private: false
 loginRequired: false
-previewMood: "writing"
 ---

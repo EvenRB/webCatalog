@@ -3,10 +3,10 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
-  siteCount?: number;
 }
 
-const { title = 'Faglenker', siteCount = 0 } = Astro.props;
+const { title = 'Faglenker' } = Astro.props;
+const about = 'Nye funn og gode læringsverktøy på nett, sortert etter fag. Søk, sveip og prøv.';
 ---
 
 <!doctype html>
@@ -15,192 +15,101 @@ const { title = 'Faglenker', siteCount = 0 } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta name="description" content="Faglenker – en lenkekatalog for skole og studier. Søk, filtrer på kategori, og finn faglige ressurser raskt." />
-
-    <meta property="og:type"        content="website" />
-    <meta property="og:title"       content={title} />
-    <meta property="og:description" content="Faglenker – en lenkekatalog for skole og studier." />
-    <meta property="og:image"       content="/og-image.svg" />
-
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content={title} />
-    <meta name="twitter:description" content="Faglenker – en lenkekatalog for skole og studier." />
-    <meta name="twitter:image"       content="/og-image.svg" />
-
+    <meta name="description" content={about} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={about} />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
     <script is:inline>
-      try {
-        const m = localStorage.getItem('portal-mode');
-        if (m === 'dark') document.documentElement.setAttribute('data-mode', 'dark');
-        const l = localStorage.getItem('portal-lang') || 'no';
-        document.documentElement.setAttribute('data-lang', l);
-        document.documentElement.setAttribute('lang', l === 'no' ? 'nb' : 'en');
-      } catch (_) {}
+      (function () {
+        var root = document.documentElement, mode, lang;
+        try {
+          mode = localStorage.getItem('portal-mode');
+          lang = localStorage.getItem('portal-lang');
+        } catch (_) {}
+        if (!mode) mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.dataset.mode = mode === 'dark' ? 'dark' : 'light';
+        root.dataset.lang = lang === 'en' ? 'en' : 'no';
+        root.lang = lang === 'en' ? 'en' : 'nb';
+      })();
     </script>
   </head>
 
   <body>
-    <header
-      class="sticky top-0 z-50 flex items-center gap-4 px-6 border-b"
-      style="height: var(--header-h); background: var(--header-bg); backdrop-filter: blur(12px); border-color: var(--line);"
-    >
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 shrink-0 no-underline">
-        <span
-          class="w-8 h-8 rounded-md shrink-0 flex items-center justify-center"
-          style="background: #1e3a8a;"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Chain link bottom-left -->
-            <rect x="1" y="10" width="11" height="6" rx="3"
-                  transform="rotate(-45 6.5 13)"
-                  stroke="rgba(255,255,255,0.85)" stroke-width="2" fill="none"/>
-            <!-- Chain link top-right -->
-            <rect x="12" y="8" width="11" height="6" rx="3"
-                  transform="rotate(-45 17.5 11)"
-                  stroke="white" stroke-width="2" fill="none"/>
-            <!-- Arrow teal -->
-            <path d="M4 20 L19 5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-            <path d="M19 5 L15.5 6.5 M19 5 L17.5 8.5"
-                  stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="hidden sm:flex flex-col leading-none">
-          <span class="font-bold text-[15px] tracking-tight" style="color: var(--fg);">Faglenker</span>
-          <span class="text-[10px] font-medium tracking-wide" style="color: var(--fg-muted);">en lenkekatalog for skole og studier</span>
-        </span>
-      </a>
-
-      <!-- Search (flex-1 center) -->
-      <div class="flex-1 flex justify-center">
-        <div class="relative w-full max-w-[420px]">
-          <span
-            class="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none text-[15px]"
-            style="color: var(--fg-subtle);"
-          >⌕</span>
-          <input
-            id="search-input"
-            type="search"
-            data-count={siteCount}
-            placeholder={`Søk blant ${siteCount} sider…`}
-            autocomplete="off"
-            class="w-full h-[34px] pl-8 pr-3 rounded-md border outline-none text-[13px]
-                   bg-[var(--bg-card)] text-[var(--fg)]
-                   placeholder:text-[var(--fg-subtle)]
-                   focus:border-[var(--accent)]"
-            style="border-color: var(--line-mid);"
-          />
+    <a class="skip" href="#katalog"><span class="text-no">Hopp til lenkene</span><span class="text-en">Skip to the links</span></a>
+    <header class="on-brand">
+      <div class="wrap top">
+        <h1>
+          <a class="logo" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="1" y="10" width="11" height="6" rx="3" transform="rotate(-45 6.5 13)" />
+              <rect x="12" y="8" width="11" height="6" rx="3" transform="rotate(-45 17.5 11)" />
+              <path d="M4 20L19 5M19 5l-3.5 1.5M19 5l-1.5 3.5" stroke="var(--p-sky)" stroke-linecap="round" />
+            </svg>
+            Faglenker
+          </a>
+        </h1>
+        <label class="find">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" /><path d="M13 13l5 5" /></svg>
+          <input id="q" type="search" aria-label="Søk" placeholder="Søk, for eksempel brøk eller KI" autocomplete="off" maxlength="100" />
+        </label>
+        <div class="prefs">
+          <button id="lang" class="pill" type="button" aria-label="Switch to English">EN</button>
+          <button id="mode" class="pill" type="button" aria-label="Mørk modus" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+          </button>
         </div>
-      </div>
-
-      <!-- Right controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- NO | EN toggle -->
-        <div
-          id="lang-toggle"
-          class="flex items-center rounded-md border overflow-hidden"
-          style="border-color: var(--line-mid);"
-        >
-          <button
-            data-lang-btn="no"
-            class="lang-btn px-2.5 text-[11px] font-semibold cursor-pointer border-none outline-none"
-            style="height: 30px; background: var(--accent); color: var(--accent-fg);"
-          >NO</button>
-          <span class="shrink-0 w-px" style="height: 14px; background: var(--line-mid);"></span>
-          <button
-            data-lang-btn="en"
-            class="lang-btn px-2.5 text-[11px] font-semibold cursor-pointer border-none outline-none"
-            style="height: 30px; background: transparent; color: var(--fg-muted);"
-          >EN</button>
-        </div>
-
-        <!-- Dark mode toggle -->
-        <button
-          id="mode-toggle"
-          aria-label="Toggle color mode"
-          class="w-[30px] h-[30px] rounded-md border flex items-center justify-center cursor-pointer text-sm"
-          style="border-color: var(--line-mid); background: var(--bg-card); color: var(--fg-muted);"
-        >☀</button>
       </div>
     </header>
 
     <slot />
 
-    <button id="back-to-top" aria-label="Back to top">↑</button>
+    <footer class="on-brand">
+      <div class="wrap">
+        <span class="text-no">Faglenker samler nyttige verktøy for skole og nysgjerrige. Kort uten skjermbilde har en tegning for faget.</span>
+        <span class="text-en">Faglenker collects useful tools for school and the curious. Cards without a screenshot have a drawing for the subject.</span>
+      </div>
+    </footer>
 
     <script>
-      import anime from 'animejs';
+      const root = document.documentElement;
+      const lang = document.getElementById('lang') as HTMLButtonElement;
+      const mode = document.getElementById('mode') as HTMLButtonElement;
+      const q = document.getElementById('q') as HTMLInputElement;
 
-      const html      = document.documentElement;
-      const modeBtn   = document.getElementById('mode-toggle');
-      const langToggle = document.getElementById('lang-toggle');
-      const langBtns  = langToggle?.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
-      const backTop   = document.getElementById('back-to-top');
-      const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-
-      // ── Entrance animation ─────────────────────────────────────────
-      anime({
-        targets: 'header > *',
-        opacity: [0, 1],
-        translateY: [-8, 0],
-        duration: 500,
-        delay: anime.stagger(80),
-        easing: 'easeOutCubic',
-      });
-
-      // ── Dark mode ──────────────────────────────────────────────────
-      function syncMode() {
-        if (modeBtn) modeBtn.textContent = html.getAttribute('data-mode') === 'dark' ? '☾' : '☀';
-      }
-      syncMode();
-      modeBtn?.addEventListener('click', () => {
-        const next = html.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-mode', next);
-        syncMode();
-        try { localStorage.setItem('portal-mode', next); } catch (_) {}
-      });
-
-      // ── Language toggle ────────────────────────────────────────────
-      function syncLang() {
-        const lang = html.getAttribute('data-lang') ?? 'no';
-        html.setAttribute('lang', lang === 'no' ? 'nb' : 'en');
-        langBtns?.forEach(btn => {
-          const active = btn.getAttribute('data-lang-btn') === lang;
-          btn.style.background = active ? 'var(--accent)' : 'transparent';
-          btn.style.color      = active ? 'var(--accent-fg)' : 'var(--fg-muted)';
-        });
-        if (searchInput) {
-          const count = searchInput.getAttribute('data-count') ?? '';
-          searchInput.placeholder = lang === 'no'
-            ? `Søk blant ${count} sider…`
-            : `Search ${count} sites…`;
+      const save = (key: string, value: string): void => {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // Private browsing: the choice lasts for this visit.
         }
-      }
-      syncLang();
-      langBtns?.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const lang = btn.getAttribute('data-lang-btn') ?? 'no';
-          html.setAttribute('data-lang', lang);
-          syncLang();
-          try { localStorage.setItem('portal-lang', lang); } catch (_) {}
-        });
-      });
+      };
 
-      // ── Back to top ────────────────────────────────────────────────
-      window.addEventListener('scroll', () => {
-        backTop?.classList.toggle('visible', window.scrollY > 400);
-      }, { passive: true });
-      backTop?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      function sync(): void {
+        const en = root.dataset['lang'] === 'en';
+        root.lang = en ? 'en' : 'nb';
+        lang.textContent = en ? 'NO' : 'EN';
+        lang.setAttribute('aria-label', en ? 'Bytt til norsk' : 'Switch to English');
+        q.placeholder = en ? 'Search, for example fractions or AI' : 'Søk, for eksempel brøk eller KI';
+        q.setAttribute('aria-label', en ? 'Search' : 'Søk');
+        mode.setAttribute('aria-label', en ? 'Dark mode' : 'Mørk modus');
+        mode.setAttribute('aria-pressed', String(root.dataset['mode'] === 'dark'));
+      }
+
+      lang.addEventListener('click', () => {
+        root.dataset['lang'] = root.dataset['lang'] === 'en' ? 'no' : 'en';
+        save('portal-lang', root.dataset['lang']);
+        sync();
+        document.dispatchEvent(new Event('langchange'));
       });
+      mode.addEventListener('click', () => {
+        root.dataset['mode'] = root.dataset['mode'] === 'dark' ? 'light' : 'dark';
+        save('portal-mode', root.dataset['mode']);
+        sync();
+      });
+      sync();
     </script>
   </body>
 </html>

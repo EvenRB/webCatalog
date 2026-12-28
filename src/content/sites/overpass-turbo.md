@@ -2,12 +2,12 @@
 name: "Overpass Turbo"
 url: "https://overpass-turbo.eu/"
 domain: "overpass-turbo.eu"
-description: "Query and filter OpenStreetMap data directly in the browser. Powerful for geography, urban analysis, and mapping projects."
+description: "Hent ut og filtrer data fra OpenStreetMap rett i nettleseren."
+descriptionEn: "Query and filter OpenStreetMap data directly in the browser. Powerful for geography, urban analysis, and mapping projects."
 credit: "Martin Raifer"
-category: "Kart"
-tags: ["maps", "data", "OpenStreetMap", "research"]
+area: kart
+tags: ["maps", "data", "openstreetmap", "research"]
 education: true
 private: true
 loginRequired: false
-previewMood: "map"
 ---

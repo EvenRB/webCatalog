@@ -2,12 +2,12 @@
 name: "Kiddo Worksheets"
 url: "https://www.kiddoworksheets.com/"
 domain: "kiddoworksheets.com"
-description: "Free printable worksheets and activities for kids covering math, literacy, and other subjects."
+description: "Gratis oppgaveark for barn i matte, lesing og andre fag, klare til utskrift."
+descriptionEn: "Free printable worksheets and activities for kids covering math, literacy, and other subjects."
 credit: "Kiddo Worksheets"
-category: "Utdanning"
-tags: ["worksheets","printable","kids","free"]
+area: kurs
+tags: ["worksheets", "printable", "kids", "free"]
 education: true
 private: false
 loginRequired: false
-previewMood: "writing"
 ---
