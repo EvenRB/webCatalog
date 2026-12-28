@@ -31,21 +31,23 @@ Faglenker er en katalog med 297 lenker som ikke er endret siden 29. mai 2026. De
 
 ## Slik blir siden
 
-**Spotlight.** Seks funn, ett om gangen, hvert med egen farge. Man sveiper på mobil, drar med mus eller bruker piler og tastatur. Det bytter av seg selv hvert sjette sekund og stopper når man tar over. Lyset følger pekeren. Bevegelse er av for dem som har bedt om redusert bevegelse. Hvert funn vises med et kort opptak eller bilde av verktøyet, eller en liten ting man kan prøve på stedet. De seks i skissen beholder sine tegnede miniversjoner.
+**Spotlight.** Seks funn, ett om gangen, hvert med egen farge. Man sveiper på mobil, drar med mus eller bruker piler og tastatur. Det bytter bare når man selv vil. Tegningene beveger seg, og en knapp stopper bevegelsen. Lyset følger pekeren. Bevegelse er av for dem som har bedt om redusert bevegelse. Hvert funn vises med et kort opptak eller bilde av verktøyet, eller en liten ting man kan prøve på stedet. De seks i skissen beholder sine tegnede miniversjoner.
 
-**Søk.** Ett søkefelt som alltid er synlig. Treff på hele ord og ordstart, med synonymer, slik at «kunstig intelligens» og «KI» gir det samme. Beste treff først.
+**Søk.** Ett søkefelt som alltid er synlig. Treff på hele ord og ordstart, med synonymer, slik at «kunstig intelligens» og «KI» gir det samme. Beste treff først. Søk og fagområde lagres i adressen, så en lærer kan dele akkurat den visningen.
 
-**Fagområder.** 38 kategorier blir 13: Matematikk, Naturfag, Verdensrommet, Kropp og helse, Kart og geografi, Historie og samfunn, Språk og oppslag, Koding og KI, Design og håndverk, Musikk og kunst, Teknikk og elektronikk, Spill og byggverk, Kurs, video og verktøy.
+**Fagområder.** 41 kategorier (12 av dem med bare én lenke) blir 13: Matematikk, Naturfag, Verdensrommet, Kropp og helse, Kart og geografi, Historie og samfunn, Språk og oppslag, Koding og KI, Design og håndverk, Musikk og kunst, Teknikk og elektronikk, Spill og byggverk, Kurs, video og verktøy.
 
-**Listen.** Kompakt, med navn, én setning og adresse. Filter for «Uten innlogging» og «Bare nye». «Ny» vises i 60 dager.
+**Hyllene.** Én hylle per fagområde som man kan sveipe i, med kort som har ekte skjermbilde, navn, én setning og adresse. Der et skjermbilde mangler, vises en tegning for fagområdet. «Se alle» åpner hele fagområdet, og «Overrask meg» trekker et tilfeldig kort. Filter for «Uten innlogging» og «Bare nye». «Ny» vises i 60 dager.
 
 **Beholdes:** adressen faglenker.vercel.app, logoen, mørk modus og valget mellom norsk og engelsk. Teknikken er den samme (Astro, statisk side på Vercel).
 
 ## Opprydding
 
-- 68 lenker ut, 6 som Even avgjør, 34 norske beholdes. Se `ryddeliste.md` i prosjektets filer. De seks usikre blir stående til Even sier noe annet.
+- 68 lenker ut, 5 som Even avgjør, 34 norske beholdes. Se `ryddeliste.md` i prosjektets filer. De fem usikre blir stående til Even sier noe annet.
 - Lenker som bare er til privat bruk ut først.
-- Beskrivelser på engelsk oversettes til norsk.
+- Seks lenker til er borte eller aldri blitt ferdige, og fjernes: Cargo Bridge, Cells Alive, Partiguiden, TheirTube, NDLA på YouTube og Fange.no. Ti lenker får ny adresse.
+- Beskrivelser på engelsk oversettes til norsk (rundt 80).
+- 142 lenker mangler pris og vises i dag som gratis. Prisene kontrolleres, og bare unntakene merkes.
 
 ## Slik kommer nytt innhold inn
 
